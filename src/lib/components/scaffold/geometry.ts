@@ -157,13 +157,12 @@ export function drawScaffold(building: Building, { floorHeight, gap }: ScaffoldR
 
   const levels = spread(0, floors * steps, floors * steps)
   const box = fit([
-    [-out - 2.6, 0, 0],
+    [-out - 1.8, 0, 0],
     [-out, D + out, top + RAIL],
-    [W + out + 2.4, D, 0],
+    [W + out + 2.3, D / 2, 0],
     [W + out, D + out, top + RAIL],
     [W + out + 1.9, -out - 1.9, 0],
-    [W / 2, -out - 3, 0],
-    [0, -out - 2.4, 0],
+    [W / 2, -out - 2.4, 0],
   ])
   return {
     ...box,
@@ -175,16 +174,20 @@ export function drawScaffold(building: Building, { floorHeight, gap }: ScaffoldR
   }
 }
 
+/** 치수 글자가 놓일 자리. 글자는 배율과 상관없이 같은 크기라서 그림 바깥에 따로 남긴다. */
+const ROOM = { left: 100, right: 62, bottom: 26 }
+
 /** 그림이 화면에 꽉 차되 작은 건물이 지나치게 커지지 않는 배율과 자리. */
 function fit(points: Point[]) {
   const spots = points.map(flat)
   const [left, right] = [Math.min(...spots.map(([x]) => x)), Math.max(...spots.map(([x]) => x))]
   const [up, down] = [Math.min(...spots.map(([, y]) => y)), Math.max(...spots.map(([, y]) => y))]
-  const scale = Math.min(VIEW.width / (right - left), VIEW.height / (down - up), 1.5)
+  const across = VIEW.width - ROOM.left - ROOM.right
+  const scale = Math.min(across / (right - left), (VIEW.height - ROOM.bottom) / (down - up), 1.5)
   return {
     scale: Number(scale.toFixed(4)),
-    x: Number((VIEW.width / 2 - ((left + right) / 2) * scale).toFixed(1)),
-    y: Number((VIEW.height - down * scale).toFixed(1)),
+    x: Number((ROOM.left + across / 2 - ((left + right) / 2) * scale).toFixed(1)),
+    y: Number((VIEW.height - ROOM.bottom - down * scale).toFixed(1)),
   }
 }
 
@@ -266,8 +269,8 @@ function drawDimensions(W: number, D: number, floors: number, height: number, ou
         line([left - tick, 0, floor * height], [left + tick, 0, floor * height]),
       ),
     ].join(''),
-    width: flat([W / 2, near - 0.9, 0]),
-    depth: flat([right + 1, D / 2, 0]),
+    width: flat([W / 2, near, 0]),
+    depth: flat([right, D / 2, 0]),
     floors: flat([left - 0.5, 0, (floors * height) / 2]),
   }
 }

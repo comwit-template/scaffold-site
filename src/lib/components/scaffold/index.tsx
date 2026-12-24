@@ -100,10 +100,11 @@ export function Scaffold({
         {labels ? (
           <g className={styles.dimensions}>
             <path d={dimensions.lines} />
-            <text x={dimensions.width[0]} y={dimensions.width[1]} textAnchor="middle">
+            {/* 선에서 떨어진 거리도 글자 크기를 따라야 작은 배율에서 선과 겹치지 않는다. */}
+            <text x={dimensions.width[0]} y={dimensions.width[1]} dx="-0.3em" dy="0.8em" textAnchor="middle">
               {width}m
             </text>
-            <text x={dimensions.depth[0]} y={dimensions.depth[1]}>
+            <text x={dimensions.depth[0]} y={dimensions.depth[1]} dx="0.35em" dy="0.6em">
               {depth}m
             </text>
             <text x={dimensions.floors[0]} y={dimensions.floors[1]} textAnchor="end">

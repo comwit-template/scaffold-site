@@ -53,6 +53,10 @@ it('가장 작은 건물부터 가장 큰 건물까지 좌표가 깨지지 않�
     const drawing = drawScaffold({ ...sides, cover: true }, rule)
     expect(JSON.stringify(drawing)).not.toMatch(/NaN|Infinity|null/)
     expect(drawing.scale).toBeGreaterThan(0)
+    // 치수 글자도 잘리지 않는다. 글자는 휴대폰에서 47단위라 두 자리 층수의 폭이 100단위쯤 된다.
+    const spot = ([x]: readonly number[]) => x * drawing.scale + drawing.x
+    expect(spot(drawing.dimensions.floors)).toBeGreaterThanOrEqual(95)
+    expect(spot(drawing.dimensions.depth)).toBeLessThanOrEqual(945)
     const numbers = drawing.near.flatMap((tier) => tier.posts.match(/-?[\d.]+ -?[\d.]+/g) ?? [])
     for (const pair of numbers) {
       const [x, y] = pair.split(' ').map(Number)
