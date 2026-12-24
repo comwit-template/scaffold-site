@@ -50,6 +50,8 @@ const nextConfig: NextConfig = {
     "**.mvpstar.ai",
   ],
   experimental: {
+    // 이어 쓰는 빌드 캐시가 옛 스타일을 내보낸 적이 있어 배포 빌드에서는 쓰지 않는다.
+    turbopackFileSystemCacheForBuild: false,
     // The service layout reads request data in one client boundary. Validate only segments that declare `instant`.
     instantInsights: { validationLevel: "manual-warning" },
     // Reuse static RSC payloads for the lifetime of this deployment. Dynamic

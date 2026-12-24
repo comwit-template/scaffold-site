@@ -1,0 +1,135 @@
+/*
+ * 사진은 화면을 채우도록 커지고 잘린다. 글씨도 사진과 같은 자를 써서, 화면 크기가 달라져도
+ * 두 줄이 언제나 발판 위에 선다. --deck-* 은 사진에서 발판이 있는 높이다.
+ */
+.hero {
+  --h: clamp(600px, 100svh, 1180px);
+  --ratio: 1.5;
+  --shift: 0.16;
+  --pan: 0.5;
+  --deck-1: 0.334;
+  --deck-2: 0.568;
+  --w: max(100vw, var(--h) * var(--ratio));
+  --scene: calc(var(--w) / var(--ratio));
+  --top: calc((var(--h) - var(--scene)) * var(--shift));
+  --letter: calc(var(--w) * 0.139);
+  position: relative;
+  overflow: clip;
+  height: var(--h);
+  background: #4a7fc0;
+  color: #fff;
+}
+.scene {
+  position: absolute;
+  top: var(--top);
+  left: calc((100vw - var(--w)) * var(--pan));
+  width: var(--w);
+  height: var(--scene);
+  pointer-events: none;
+}
+.scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: var(--letter);
+  font-stretch: 112%;
+  font-weight: 430;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  /* 아래로 내려오는 글자가 없어야 발판 위에 반듯하게 선다. */
+  text-transform: uppercase;
+}
+/* 0.845em 은 이 글꼴의 글줄 위에서 밑줄까지의 거리다. */
+.hero h1 span {
+  position: absolute;
+  top: calc(var(--top) + var(--scene) * var(--deck) - 0.845em);
+  left: calc(var(--gutter) - 0.05em);
+  white-space: nowrap;
+}
+.hero h1 span:first-child {
+  --deck: var(--deck-1);
+}
+.hero h1 span:last-child {
+  --deck: var(--deck-2);
+}
+.hero > p {
+  position: absolute;
+  bottom: 132px;
+  left: var(--gutter);
+  font-size: clamp(18px, 1.45vw, 24px);
+  font-weight: 500;
+}
+.links {
+  position: absolute;
+  bottom: 48px;
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.links > a:last-child {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 600;
+  gap: 8px;
+}
+.links > a:last-child:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.links > a:last-child svg {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 1240px) {
+  .links > a:last-child {
+    display: none;
+  }
+}
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .hero {
+    --h: clamp(520px, 100svh - var(--dock), 1300px);
+    --ratio: 0.66667;
+    --shift: 1;
+    --pan: 0.5;
+    /* 첫 줄은 하늘에, 둘째 줄은 맨 위 발판에 선다. */
+    --deck-1: calc(0.626 - 0.13);
+    --deck-2: 0.626;
+    --letter: min(23.4vw, var(--scene) * 0.14);
+  }
+  .hero h1 {
+    font-stretch: 100%;
+    word-spacing: 0.08em;
+  }
+  .hero > p {
+    top: calc(var(--bar) + 14px);
+    bottom: auto;
+    font-size: 17px;
+  }
+}
+@media (max-width: 800px) {
+  /* 문의 단추는 아래 막대에 언제나 있다. */
+  .links {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span {
+    animation: stand 1s cubic-bezier(0.16, 0.84, 0.3, 1) backwards;
+  }
+  .hero h1 span:last-child {
+    animation-delay: 0.12s;
+  }
+}
+@keyframes stand {
+  from {
+    opacity: 0;
+    transform: translateY(0.34em);
+  }
+}

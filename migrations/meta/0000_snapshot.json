@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "1425ac7e-8341-401e-a025-040c2d8809cf",
+  "id": "e070f998-3640-4cdf-84ce-5e3ed9e457b2",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "inquiries": {
@@ -190,6 +190,13 @@
         },
         "area": {
           "name": "area",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "hours": {
+          "name": "hours",
           "type": "text",
           "primaryKey": false,
           "notNull": true,

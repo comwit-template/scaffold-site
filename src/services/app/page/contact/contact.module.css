@@ -1,27 +1,24 @@
-/* 왼쪽에서 적으면 오른쪽 견적 도면의 칸이 채워진다. */
+/* 왼쪽에서 적으면 오른쪽 견적 도면이 채워진다. */
 .page {
   display: grid;
   align-items: start;
-  background: #fff;
-  gap: clamp(36px, 5.4vw, 92px);
-  grid-template-columns: 1.12fr 1fr;
-  padding: clamp(40px, 4.4vw, 72px) var(--gutter) clamp(64px, 7vw, 120px);
+  gap: clamp(40px, 7vw, 130px);
+  grid-template-columns: 1.1fr 1fr;
+  padding: 0 var(--gutter) clamp(76px, 9vw, 164px);
 }
 .aside {
   position: sticky;
   top: calc(var(--bar) + 24px);
 }
 .sheet {
-  border: 1.5px solid var(--ink);
-  background: #fff;
+  background: var(--mist);
 }
 .drawing {
-  --scaffold-label: 46;
+  --scaffold-label: 40;
   overflow: hidden;
-  height: min(44svh, 32vw);
-  border-bottom: 1.5px solid var(--ink);
-  background: linear-gradient(#8ccbf8, #f1f8fe);
-  padding: 22px 22px 14px;
+  height: min(42svh, 32vw);
+  background: linear-gradient(#dfe9f1, #f3f6f9);
+  padding: 26px 26px 18px;
 }
 .drawing svg,
 .strip svg {
@@ -29,55 +26,45 @@
 }
 .drawing[data-empty='true'] svg,
 .size[data-empty='true'] .strip svg {
-  opacity: 0.38;
+  opacity: 0.4;
 }
 .sheet dl {
-  display: grid;
-  overflow: hidden;
-  grid-template-columns: 1fr 1fr;
+  padding: 18px 28px 24px;
 }
 .sheet dl > div {
-  box-shadow: 1.5px 1.5px 0 var(--line-soft);
-  min-width: 0;
-  padding: 10px 14px 11px;
-}
-.sheet dt {
-  font-size: 14px;
-  font-weight: 600;
-  opacity: 0.72;
-}
-.sheet dd {
-  overflow-wrap: anywhere;
-  font-size: 16.5px;
-  font-weight: 700;
-}
-.sheet dl > div:nth-child(-n + 2) {
-  grid-column: 1 / -1;
-}
-.sheet dl > div:first-child {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  border-top: 1px solid var(--hairline);
+  gap: 24px;
+  padding: 10px 0;
+}
+.sheet dt {
+  flex-shrink: 0;
+  color: var(--quiet);
+  font-size: 16px;
+}
+.sheet dd {
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: right;
+}
+.sheet dl > div:first-child {
+  border: 0;
 }
 .sheet dl > div:first-child dd {
-  color: var(--brand);
-  font-family: var(--font-sign);
-  font-size: 38px;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-stretch: 112%;
+  font-weight: 450;
+  letter-spacing: -0.045em;
   line-height: 1.1;
 }
 
-/* 크기를 고르는 칸 */
-.size {
-  border: 1.5px solid var(--ink);
-  background: #fff;
-}
+/* 크기를 고르는 줄 */
 .cells {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-}
-.cells > * {
-  box-shadow: 1.5px 1.5px 0 var(--line-soft);
+  border-top: 1px solid var(--ink);
 }
 .strip {
   display: none;
@@ -95,10 +82,9 @@
     display: grid;
     overflow: hidden;
     align-items: end;
-    border-bottom: 1.5px solid var(--ink);
-    background: linear-gradient(#8ccbf8, #f1f8fe);
+    background: linear-gradient(#dfe9f1, #f3f6f9);
     grid-template-columns: 58% 1fr;
-    padding: 12px 14px 10px 4px;
+    padding: 12px 16px 12px 4px;
   }
   .strip svg {
     height: 168px;
@@ -108,17 +94,21 @@
     justify-items: end;
   }
   .strip span {
-    font-size: 14px;
-    font-weight: 600;
+    color: var(--quiet);
+    font-size: 15px;
   }
   .strip strong {
-    font-family: var(--font-sign);
-    font-size: 30px;
-    font-weight: 400;
-    line-height: 1.15;
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-stretch: 112%;
+    font-weight: 450;
+    letter-spacing: -0.045em;
     white-space: nowrap;
   }
   .drawing {
-    height: 270px;
+    height: 280px;
+  }
+  .cells {
+    border-top: 0;
   }
 }

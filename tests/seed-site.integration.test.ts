@@ -8,7 +8,7 @@ import { openLocalDb } from './local-db'
 const context = vi.hoisted(() => ({ db: null as Database | null }))
 vi.mock('@/server/db', () => ({ getDb: async () => context.db! }))
 
-import { samplePhotos, seedSite } from '../scripts/seed/site'
+import { mapPhotos, samplePhotos, seedSite } from '../scripts/seed/site'
 import { siteRepository, workRepository } from '@/server/repository'
 import { site } from '@/services/app/api/site'
 import { work } from '@/services/app/api/work'
@@ -21,12 +21,9 @@ beforeEach(async () => {
 })
 afterEach(() => close())
 
-const sizes = Object.fromEntries(
-  [
-    ...sampleData.content.services.map((service) => service.image),
-    ...sampleData.works.flatMap((item) => item.photos.map((photo) => photo.image)),
-  ].map((image) => [image.url, image]),
-)
+const sizes: Record<string, ImageAsset> = {}
+mapPhotos([sampleData.content, sampleData.works], (image) => (sizes[image.url] = image))
+const [firstWork, secondWork] = sampleData.works
 
 /** 저장소에 올린 상태. 주소만 바뀌고 파일 이름은 그대로다. */
 const photos = (): Record<string, ImageAsset> =>
@@ -60,14 +57,14 @@ it('다시 실행해도 주인이 고치고 지운 것을 그대로 둔다', asy
   await seedSite(photos())
   const content = (await siteRepository.find())!
   await siteRepository.save({ ...content, company: { ...content.company, name: '우리 업체' } })
-  const { id, ...shop } = (await work.find('shop'))!
+  const { id, ...shop } = (await work.find(firstWork.id))!
   await workRepository.update(id, { ...shop, title: '고친 제목' })
-  await workRepository.remove('villa')
+  await workRepository.remove(secondWork.id)
 
   expect(await seedSite(photos())).toEqual({ added: 0, siteKept: true })
   expect((await site.find())!.company.name).toBe('우리 업체')
-  expect((await work.find('shop'))!.title).toBe('고친 제목')
-  expect(await work.find('villa')).toBeNull()
+  expect((await work.find(firstWork.id))!.title).toBe('고친 제목')
+  expect(await work.find(secondWork.id)).toBeNull()
 })
 
 it('중간에 멈춰도 다시 실행하면 빠진 것만 채운다', async () => {
@@ -88,10 +85,10 @@ it('중간에 멈춰도 다시 실행하면 빠진 것만 채운다', async () =
 
 it('숨긴 현장은 고객 화면에 나오지 않는다', async () => {
   await seedSite(photos())
-  const { id, ...shop } = (await work.find('shop'))!
+  const { id, ...shop } = (await work.find(firstWork.id))!
   await workRepository.update(id, { ...shop, published: false })
-  expect(await work.find('shop')).toBeNull()
-  expect((await work.findAll(all)).items.map((item) => item.id)).not.toContain('shop')
+  expect(await work.find(firstWork.id)).toBeNull()
+  expect((await work.findAll(all)).items.map((item) => item.id)).not.toContain(firstWork.id)
   expect((await workRepository.findAll({ publishedOnly: false }, all)).total).toBe(
     sampleData.works.length,
   )

@@ -24,37 +24,49 @@ You help non-developer users build a Comwit project through voice/chat.
   visitor's browser and the admin address only shows how to connect.
 - Until then, change the content in `src/lib/sample-site/content.ts`, photos in
   `public/site/` and the browser tab and share name in `src/lib/seo/site-config.ts`.
-- After the first deployment, register the live address as `SITE_URL` with `upsert_envs` and
-  publish once more. Share images need it; without it they point to `localhost`.
+- Register the live address as `SITE_URL` with `upsert_envs` before the first deployment.
+  Share images need it; without it they point to `localhost`.
 - **Tell a new owner where they are.** When a conversation starts without a clear task, or
   after the first request is done, say once in two short sentences that the homepage is
-  running on samples and cannot receive inquiries yet, and give this message to copy:
+  running on samples and cannot receive inquiries yet, and give this message to copy and fill:
 
-  > 지금은 견본으로 열려 있는 비계 설치 업체 홈페이지야. 데이터베이스와 사진 저장소를 연결하고, 견본 현장
-  > 기록과 설치 종류, 면적을 어림하는 값, 업체 정보, 첫 화면 문구와 사진을 관리자로 그대로 옮겨 줘.
-  > 관리자 계정과 우리 업체 정보는 나한테 물어보고, 다 되면 실제로 견적 문의를 받게 바꿔서 배포해 줘.
+  > 이 사이트를 우리 업체에 맞게 바꿔 줘.
+  >
+  > 상호:
+  > 하는 일:
+  > 전화번호와 이메일:
+  > 주소와 전화받는 시간:
+  > 다니는 지역:
+  > 맡는 비계 종류와 가격:
+  > 면적을 잴 때 쓰는 층 높이와 벽에서 띄우는 거리:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 현장 기록을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 견적 문의를 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
-- "DB 연동해줘", "스토리지 연동해줘", the message above, or a request to receive inquiries or
-  edit the homepage in the admin all mean the whole `open-site` skill: connect both, copy
-  this sample with `pnpm seed:site`, prepare the admin, switch and publish.
+- That message, filled in or not, or "우리 업체에 맞게 바꿔 줘" means the whole `open-site`
+  skill: fit the site to the company, then connect. "DB 연동해줘", "스토리지 연동해줘", or a
+  request to receive inquiries or edit the homepage in the admin starts at its connect steps:
+  copy with `pnpm seed:site`, prepare the admin, switch and publish.
 - Never add a second mock path, and never add a message or email service for new inquiries
   unless the user asks for one.
 
 - `company.license` is empty on purpose: never write that the company is registered, certified,
-  ranked or accident-free until the owner gives proof. Never show or compute a price. The area
-  is a guess, not a structural design, and the screen says so.
+  ranked or accident-free until the owner gives proof. Show a price only when the
+  owner gave it. The area is a guess, not a structural design, and the screen says so.
+- Large titles are English and short, with their Korean meaning in one line below. Body text,
+  menus and buttons are Korean. Colours stay white, ink and silver; blue comes from the sky.
 
 | Change | File |
 | --- | --- |
 | Company details, first screen, rough-area values, kinds, records | `src/lib/sample-site/content.ts` (sample), the admin (live) |
-| Words of the trade: menu names, form choices, consent | `src/lib/site/copy.ts` |
+| English titles, menu names, form choices, consent | `src/lib/site/copy.ts` |
 | Colours and large type | `src/app/globals.css` |
-| First screen layout, blueprint section | `src/services/app/page/home/` |
+| First screen photo, letters behind the scaffold (`hero.module.css`), sections | `src/services/app/page/home/` |
 | Area formula | `src/lib/site/build.ts` (tests in `tests/build.test.ts`) |
 | Building and scaffold drawing, its motion | `src/lib/components/scaffold/` |
-| Photos that rise with the plank | `src/services/app/_components/rise-photo.tsx` |
-| Logo | `src/lib/components/brand-mark.tsx`, `src/app/icon.png`, `public/og.png` |
+| Photos that rise with the line | `src/services/app/_components/rise-photo.tsx` |
+| Logo letters, admin mark, icons, share image | `company.name`, `src/lib/components/brand-mark.tsx`, `pnpm brand:icons`, `docs/brand/og.html` → `public/og.png` |
 | Shape and limits of the content | `src/lib/site/index.ts` (then the schema and a migration) |
 
 ---
@@ -161,7 +173,12 @@ hosted sessions.
 1. Run `pnpm run validate`, then commit and push every change to the remote
    default branch; never deploy uncommitted, unpushed or unvalidated work. The
    server builds the last pushed commit and reads neither local files nor the
-   local `.env`.
+   local `.env`. Before the first deployment, check `list_envs` for `SITE_URL`
+   and register it with `upsert_envs` when it is missing, so one deployment is
+   enough: the address is fixed when the project is created, as
+   `https://<COMWIT_APP in .env without the svc_ prefix>.app.comwit.link`, or
+   the custom domain when one is connected. Share images point to `localhost`
+   without it.
 2. Call `publish_project` with `expectedCommit` set to `git rev-parse HEAD`
    and keep its `deploymentId`. If `commitCheck` is `mismatch`, push the
    missing commits and call it again; never report that deployment as the

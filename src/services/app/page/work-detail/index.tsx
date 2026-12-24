@@ -7,7 +7,7 @@ import { Button } from '@/lib/components/ui/button'
 import { Scaffold } from '@/lib/components/scaffold'
 import { siteCopy, squareMeters, within } from '@/lib/site'
 import { keepPreviousKey } from '@/lib/state'
-import { cellButton, RisePhoto, useContent } from '@/services/app/_components'
+import { actionButton, RisePhoto, useContent } from '@/services/app/_components'
 import { useBuildState } from '@/services/app/state/build'
 import { useWork } from '@/services/app/state/work'
 import styles from './work-detail.module.css'
@@ -38,7 +38,7 @@ export default function WorkDetail() {
           <ArrowLeftIcon />
           {siteCopy.nav.works}
         </Link>
-        <h1 className="type-title">{item.title}</h1>
+        <h1 className={styles.title}>{item.title}</h1>
         <p>{item.area}</p>
       </header>
       <div className={styles.photo}>
@@ -63,21 +63,21 @@ export default function WorkDetail() {
               <Button
                 variant="plain"
                 size="none"
-                className={cellButton()}
+                className={actionButton()}
                 onClick={() => {
                   build.actions.setBuilding(building)
                   if (services.some(({ title }) => title === item.kind)) build.actions.setKind(item.kind)
                   router.push('/contact')
                 }}
               >
-                <span>비슷한 크기로 문의</span>
+                비슷한 크기로 문의
                 <ArrowRightIcon />
               </Button>
             ) : null}
           </div>
         ) : (
-          <Link href="/contact" className={`${cellButton()} self-start justify-self-start`}>
-            <span>{siteCopy.nav.contact}</span>
+          <Link href="/contact" className={`${actionButton()} self-start justify-self-start`}>
+            {siteCopy.nav.contact}
             <ArrowRightIcon />
           </Link>
         )}
@@ -89,9 +89,9 @@ export default function WorkDetail() {
 function WorkNotFound() {
   return (
     <div className="px-(--gutter) py-[12vw]">
-      <h1 className="type-title">없는 현장이에요.</h1>
-      <Link href="/works" className={`${cellButton()} mt-[1.6em]`}>
-        <span>{siteCopy.nav.works} 보기</span>
+      <h1 className="text-[clamp(30px,3.6vw,60px)] font-semibold tracking-[-0.045em]">없는 현장이에요.</h1>
+      <Link href="/works" className={`${actionButton()} mt-[1.6em]`}>
+        {siteCopy.nav.works} 보기
         <ArrowRightIcon />
       </Link>
     </div>

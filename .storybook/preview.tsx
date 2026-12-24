@@ -1,6 +1,6 @@
 import type { Preview } from '@storybook/nextjs-vite'
 import { RootLayoutClient } from '../src/lib/layout/client'
-import '@fontsource/do-hyeon/400.css'
+import '@fontsource-variable/archivo/wdth.css'
 import '../src/app/globals.css'
 import './preview.css'
 import { withPageShell } from './stories/shell'

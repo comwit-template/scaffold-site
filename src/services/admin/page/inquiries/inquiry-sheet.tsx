@@ -54,7 +54,7 @@ export function InquirySheet() {
                 }))}
               />
               {item.building ? (
-                <div className="overflow-hidden rounded-card bg-linear-to-b from-sky to-sky-soft px-4 pt-4 pb-3">
+                <div className="overflow-hidden rounded-card bg-linear-to-b from-sky to-mist px-4 pt-4 pb-3">
                   <Scaffold building={item.building} rule={item.building} className="h-56!" />
                 </div>
               ) : null}

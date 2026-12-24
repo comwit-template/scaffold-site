@@ -7,7 +7,7 @@ import { Input } from '@/lib/components/ui/input'
 import { toast } from '@/lib/components/ui/toast'
 import { TextField } from '@/lib/components/ui/text-field'
 import { siteContentSchema, siteCopy, type SiteContent } from '@/lib/site'
-import { AdminPageHeader, AdminSection } from '@/services/admin/_components'
+import { AdminPageHeader, AdminSection, PhotoField } from '@/services/admin/_components'
 import { useAdminSite } from '@/services/admin/state/site'
 import { CheckList } from './check-list'
 import { ServiceList } from './service-list'
@@ -16,6 +16,7 @@ const COMPANY = [
   ['name', '업체 이름'],
   ['phone', '전화번호'],
   ['area', '다니는 지역'],
+  ['hours', '전화받는 시간'],
   ['email', '이메일'],
   ['owner', '대표'],
   ['businessNumber', '사업자등록번호'],
@@ -70,6 +71,26 @@ export function SiteForm({ content }: { content: SiteContent }) {
             </TextField>
           ))}
         </div>
+        <TextField label="큰 글씨와 함께 나오는 한 줄" required>
+          <Input
+            value={hero.line}
+            maxLength={40}
+            onChange={(event) => patch('hero', { line: event.target.value })}
+          />
+        </TextField>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-[1.5fr_1fr_1fr]">
+          {/* 새 사진에는 하늘을 뺀 앞쪽 그림이 없다. 큰 글씨가 사진 위에 놓인다. */}
+          <PhotoField
+            label="넓은 화면 사진"
+            image={hero.wide.image}
+            onChange={(image) => patch('hero', { wide: { image, front: null } })}
+          />
+          <PhotoField
+            label="휴대폰 사진"
+            image={hero.tall.image}
+            onChange={(image) => patch('hero', { tall: { image, front: null } })}
+          />
+        </div>
       </AdminSection>
 
       <AdminSection title="업체 정보">
@@ -78,7 +99,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
             <TextField
               key={key}
               label={label}
-              required={key !== 'email' && key !== 'license'}
+              required={!['email', 'license', 'hours'].includes(key)}
               helperText={key === 'license' ? '등록을 마친 뒤에 적어 주세요. 비워 두면 보이지 않아요.' : undefined}
               className={key === 'address' ? 'sm:col-span-2' : undefined}
             >
@@ -109,16 +130,16 @@ export function SiteForm({ content }: { content: SiteContent }) {
         <CheckList items={check.items} onChange={(items) => patch('check', { items })} />
       </AdminSection>
 
-      <AdminSection title="전화번호가 크게 나오는 띠">
+      <AdminSection title="맨 아래 전화번호">
         <div className="grid gap-4 sm:grid-cols-2">
-          <TextField label="번호 위" required>
+          <TextField label="제목" required>
             <Input
               value={contact.title}
               maxLength={20}
               onChange={(event) => patch('contact', { title: event.target.value })}
             />
           </TextField>
-          <TextField label="번호 아래" required>
+          <TextField label="제목 아래" required>
             <Input
               value={contact.body}
               maxLength={60}
@@ -126,6 +147,12 @@ export function SiteForm({ content }: { content: SiteContent }) {
             />
           </TextField>
         </div>
+        <PhotoField
+          label="뒤에 놓이는 사진"
+          image={contact.image}
+          className="max-w-64"
+          onChange={(image) => patch('contact', { image })}
+        />
       </AdminSection>
 
       {error ? <Alert tone="destructive">{error}</Alert> : null}

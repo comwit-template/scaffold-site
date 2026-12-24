@@ -22,10 +22,10 @@ export function WorkCard({ work, large = false }: { work: WorkView; large?: bool
         ))}
         <i aria-hidden="true" />
       </div>
-      <h3 className="type-heading mt-[0.7em] underline-offset-[0.22em] group-hover:underline group-hover:decoration-[0.07em]">
+      <h3 className="type-heading mt-[0.9em] underline-offset-[0.26em] group-hover:underline group-hover:decoration-[0.05em]">
         {work.title}
       </h3>
-      <p className="mt-1.5 text-[clamp(16px,1.05vw,18px)] font-medium text-ink/75">{workLine(work)}</p>
+      <p className="mt-1.5 text-[16px] text-quiet">{workLine(work)}</p>
     </Link>
   )
 }

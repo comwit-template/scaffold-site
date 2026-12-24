@@ -22,6 +22,9 @@ export const photoSchema = z.object({
 })
 const staged = z.object({ label: line(12), image: photoSchema })
 
+/** front 는 사진에서 하늘을 뺀 그림이다. 큰 글씨가 구조물 뒤로 지나가 보이게 한다. */
+const heroPhoto = z.object({ image: photoSchema, front: photoSchema.nullable() })
+
 /** 그림으로 그릴 수 있는 가장 큰 건물. 관리자의 한도도 이 안에서 정한다. */
 export const LARGEST = { width: 60, depth: 60, floors: 15 } as const
 const names = { width: '폭', depth: '깊이', floors: '층수' } as const
@@ -46,7 +49,7 @@ export const scaffoldSchema = z
     /** 손님이 고르기 전에 첫 화면에 서 있는 건물. */
     start: buildingSchema,
     /** 면적 옆에 나오는 안내 한 줄. */
-    note: line(40),
+    note: line(60),
   })
   .refine(({ limit, start }) => within(start, limit), '처음 보이는 건물이 고를 수 있는 가장 큰 값보다 커요.')
 
@@ -64,12 +67,19 @@ export const siteContentSchema = z.object({
     address: line(100),
     /** 다니는 지역. 첫 화면과 맨 아래에 나온다. */
     area: line(40),
+    /** 전화받는 시간. 비워 두면 보이지 않는다. */
+    hours: z.string().trim().max(40, '40자까지 쓸 수 있어요.'),
     /** 공사업 등록번호. 받기 전에는 비워 둔다. 비어 있으면 등록 업체라고 쓰지 않는다. */
     license: z.string().trim().max(40, '40자까지 쓸 수 있어요.'),
   }),
   hero: z.object({
-    /** 첫 화면의 큰 글씨 두 줄. */
+    /** 첫 화면의 큰 글씨 두 줄. 짧고 쉬운 영어나 상호를 쓴다. */
     headline: z.tuple([line(10), line(10)]),
+    /** 큰 글씨 아래의 한국어 한 줄. */
+    line: line(40),
+    /** 넓은 화면과 휴대폰의 사진. */
+    wide: heroPhoto,
+    tall: heroPhoto,
   }),
   scaffold: scaffoldSchema,
   services: z
@@ -90,7 +100,8 @@ export const siteContentSchema = z.object({
     title: line(30),
     items: z.array(z.object({ title: line(16), body: line(70) })).min(1).max(6),
   }),
-  contact: z.object({ title: line(20), body: line(60) }),
+  /** 맨 아래에서 전화번호가 크게 나오는 곳. */
+  contact: z.object({ title: line(20), body: line(60), image: photoSchema }),
 })
 export type SiteContent = z.infer<typeof siteContentSchema>
 

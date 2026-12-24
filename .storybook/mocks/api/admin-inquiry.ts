@@ -10,8 +10,9 @@ import {
 } from '../../../src/lib/site'
 import type { AdminInquiryAPI, InquiryItem } from '../../../src/services/admin/api/inquiry'
 
+// 받은 사람이 현장 기록을 바꿔도 보이게, 없는 기록이면 사진 없이 둔다.
 const photosOf = (id: string) =>
-  sampleData.works.find((work) => work.id === id)!.photos.slice(0, 1).map((photo) => photo.image)
+  (sampleData.works.find((work) => work.id === id)?.photos ?? []).slice(0, 1).map((photo) => photo.image)
 
 // 연락처는 모두 자리표시다. 서버와 같은 함수로 문장을 만들 수 없어(server-only) 여기서 적는다.
 const { floorHeight, gap } = sampleData.content.scaffold

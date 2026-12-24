@@ -1,6 +1,6 @@
 /* 굵기는 모두 그림 단위다. 1m 가 40 이고, 멀리서 볼수록 함께 가늘어진다. */
 .scaffold {
-  --label: var(--scaffold-label, 25);
+  --label: var(--scaffold-label, 21);
   display: block;
   width: 100%;
   height: 100%;
@@ -16,76 +16,76 @@
   transform-origin: 0 0;
 }
 .grid {
-  stroke: #2472c8;
-  stroke-width: 1.3;
-  opacity: 0.45;
+  stroke: #7d97ad;
+  stroke-width: 1.1;
+  opacity: 0.42;
 }
 .scaffold .shadow {
-  fill: #2d6aa6;
-  opacity: 0.3;
+  fill: #5e7a94;
+  opacity: 0.26;
 }
 
 /* 건물: 해를 받는 앞면과 그늘진 옆면 */
 .scaffold .front {
-  fill: #dd8a62;
+  fill: #9fb4c6;
 }
 .scaffold .side {
-  fill: #a95c3b;
+  fill: #768ea4;
 }
 .courses {
-  stroke: #7c3a20;
+  stroke: #4a6175;
   stroke-width: 0.9;
   opacity: 0.22;
 }
 .scaffold .canopy {
-  fill: #f4e7d9;
+  fill: #dbe4ec;
 }
 .bands {
-  stroke: #f0d8c4;
+  stroke: #dbe4ec;
   stroke-width: 5;
   opacity: 0.75;
 }
 .scaffold .roof {
-  fill: #f6e9dc;
+  fill: #e6edf3;
 }
 .scaffold .well {
-  fill: #d9cec2;
+  fill: #ccd7e0;
 }
 .scaffold .door {
-  fill: #56809f;
-  stroke: #fdf3e8;
+  fill: #3a566e;
+  stroke: #eef3f7;
   stroke-width: 3;
 }
 .coping {
-  stroke: #fff6ec;
+  stroke: #f4f8fb;
   stroke-width: 5;
 }
 .windows .glass {
-  fill: #56809f;
-  stroke: #fdf3e8;
+  fill: #3d5a73;
+  stroke: #eef3f7;
   stroke-width: 3.6;
 }
 .windows .glare {
-  fill: #b9dcf3;
+  fill: #8fb0ca;
   opacity: 0.75;
 }
 .frames {
-  stroke: #fdf3e8;
+  stroke: #eef3f7;
   stroke-width: 2.4;
 }
 .sills {
-  stroke: #fff6ec;
+  stroke: #f4f8fb;
   stroke-width: 4.4;
 }
 .windows[data-wall='side'] .glass {
-  fill: #35566f;
-  stroke: #dbbda8;
+  fill: #2a4155;
+  stroke: #b4c5d3;
 }
 .windows[data-wall='side'] .glare {
-  fill: #6f9cba;
+  fill: #5b7c97;
 }
 .windows[data-wall='side'] :is(.frames, .sills) {
-  stroke: #dbbda8;
+  stroke: #b4c5d3;
 }
 
 /* 비계: 어두운 테두리, 은색 몸통, 밝은 빛줄기를 겹치면 둥근 파이프로 보인다. */
@@ -129,39 +129,41 @@
   stroke-width: 6.4;
 }
 .joints {
-  stroke: var(--signal);
-  stroke-width: 6.4;
+  stroke: #34495c;
+  stroke-width: 5.6;
 }
 .scaffold .shade {
-  fill: #6d2f17;
-  opacity: 0.28;
+  fill: #22384c;
+  opacity: 0.24;
 }
 .far {
   opacity: 0.82;
 }
 .scaffold .mesh {
-  fill: #2f8ff0;
-  fill-opacity: 0.45;
-  stroke: #e4f2ff;
+  fill: #f4f8fb;
+  fill-opacity: 0.46;
+  stroke: #fff;
   stroke-width: 2.2;
 }
 
 .dimensions path {
   stroke: var(--ink);
-  stroke-width: calc(2px / var(--scale));
+  stroke-width: calc(1.3px / var(--scale));
 }
 .dimensions text {
   fill: var(--ink);
   dominant-baseline: central;
-  font-family: var(--font-sign);
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 500;
   font-size: calc(var(--label) * 1px / var(--scale));
 }
 @media (max-width: 800px) {
   .scaffold {
-    --label: var(--scaffold-label, 47);
+    --label: var(--scaffold-label, 42);
   }
   .dimensions path {
-    stroke-width: calc(3px / var(--scale));
+    stroke-width: calc(2.2px / var(--scale));
   }
 }
 

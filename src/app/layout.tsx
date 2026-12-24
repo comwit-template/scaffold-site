@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import localFont from "next/font/local";
-// 제목 글꼴. 글자 묶음마다 파일이 나뉘어 있어 화면에 나온 글자만 받는다.
-import "@fontsource/do-hyeon/400.css";
+// 영어 제목과 숫자에 쓰는 글꼴. 너비까지 바꿀 수 있는 파일이다.
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 // Let Client Component SSR .suspend() queryFn execute Server Functions in the same request scope.
 import "@/lib/server-action/ssr-bridge";

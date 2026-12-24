@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { MinusIcon, PlusIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
-import styles from './title-block.module.css'
+import styles from './size-cells.module.css'
 
 /** 하나씩 바꾸는 숫자. 누르고 있으면 이어서 바뀐다. */
 export function Stepper({

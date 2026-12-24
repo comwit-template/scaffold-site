@@ -1,6 +1,7 @@
 'use client'
 
 import { Blueprint } from './blueprint'
+import { Build } from './build'
 import { Check } from './check'
 import { Hero } from './hero'
 import { Services } from './services'
@@ -10,8 +11,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Services />
+      <Build />
       <Blueprint />
+      <Services />
       <Works />
       <Check />
     </>

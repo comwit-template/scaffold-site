@@ -8,6 +8,14 @@ export const siteCopy = {
     works: '현장 기록',
     contact: '견적 문의',
   },
+  /** 구역마다 크게 쓰는 짧은 영어. 뜻은 아래에 한국어로 함께 적는다. */
+  titles: {
+    build: 'Build yours',
+    services: 'Scaffolds',
+    method: 'Rough area',
+    works: 'On site',
+    contact: 'Get a quote',
+  },
   /** 현장 사진의 단계. 첫 장 위로 가운데 장이 올라오고, 마지막 장은 따로 본다. */
   stages: ['설치 전', '설치', '해체 뒤'],
   build: {
@@ -16,6 +24,10 @@ export const siteCopy = {
     floors: '층수',
     cover: '가림막',
     area: '설치 면적',
+    lead: '건물 크기를 고르면 비계가 한 층씩 올라가요',
+    invite: '우리 건물에 세워 보기',
+    method: '면적은 이렇게 어림해요',
+    check: '견적 전에 현장에서 봐요',
     ask: '이 크기로 문의',
     size: '건물 크기',
   },

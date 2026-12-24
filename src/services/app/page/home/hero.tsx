@@ -1,49 +1,60 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRightIcon, MapPinIcon } from '@comwit/ui/icons'
-import { Scaffold } from '@/lib/components/scaffold'
+import { ArrowDownIcon, ArrowRightIcon } from '@comwit/ui/icons'
+import type { ImageAsset } from '@/lib/image'
 import { siteCopy } from '@/lib/site'
-import { cellButton, SizeCells, useBuild, useContent } from '@/services/app/_components'
-import styles from './home.module.css'
+import { actionButton, useContent } from '@/services/app/_components'
+import styles from './hero.module.css'
 
-/** 첫 화면이 곧 세워 보기다. 도면 아래 표제란에서 크기를 바꾸면 비계가 다시 올라간다. */
+/** 한쪽 화면에만 앞쪽 그림이 있을 때 빈자리를 채우는 투명한 점. */
+const CLEAR = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
+
+/** 하늘 사진, 큰 글씨, 하늘을 뺀 구조물 순서로 겹친다. 글씨가 비계 뒤에서 발판 위에 선다. */
 export function Hero() {
-  const { company, hero, scaffold } = useContent()
-  const { building, area, actions } = useBuild()
+  const { hero } = useContent()
+  const { wide, tall } = hero
   return (
     <section className={styles.hero}>
-      <div className={styles.words}>
-        <h1>
-          <span>{hero.headline[0]}</span> <span>{hero.headline[1]}</span>
-        </h1>
-        <p>
-          <MapPinIcon />
-          {company.area}
-        </p>
-      </div>
-      <div className={styles.stage}>
-        <Scaffold building={building} rule={scaffold} />
-      </div>
-      <div className={styles.block}>
-        <SizeCells building={building} onChange={actions.setBuilding} />
-        <div className={styles.result} role="status">
-          <span>{siteCopy.build.area}</span>
-          <strong>
-            <small>약</small> {area}
-            <small>m²</small>
-          </strong>
-          <p>{scaffold.note}</p>
-        </div>
-        <Link
-          href="/contact"
-          className={`${cellButton()} ${styles.ask}`}
-          onClick={() => actions.setBuilding(building)}
-        >
-          <span>{siteCopy.build.ask}</span>
+      <Scene wide={wide.image} tall={tall.image} priority />
+      <h1>
+        <span>{hero.headline[0]}</span> <span>{hero.headline[1]}</span>
+      </h1>
+      {wide.front || tall.front ? <Scene wide={wide.front} tall={tall.front} /> : null}
+      <p>{hero.line}</p>
+      <div className={styles.links}>
+        <Link href="/contact" className={actionButton({ tone: 'white' })}>
+          {siteCopy.nav.contact}
           <ArrowRightIcon />
         </Link>
+        <a href="#build">
+          {siteCopy.build.invite}
+          <ArrowDownIcon />
+        </a>
       </div>
     </section>
+  )
+}
+
+function Scene({
+  wide,
+  tall,
+  priority = false,
+}: {
+  wide: ImageAsset | null
+  tall: ImageAsset | null
+  priority?: boolean
+}) {
+  return (
+    <picture className={styles.scene}>
+      {/* 세로로 긴 화면은 휴대폰 사진을 쓴다. hero.module.css 의 조건과 같다. */}
+      <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" srcSet={tall?.url ?? CLEAR} />
+      <img
+        src={wide?.url ?? CLEAR}
+        alt=""
+        draggable="false"
+        fetchPriority={priority ? 'high' : undefined}
+      />
+    </picture>
   )
 }

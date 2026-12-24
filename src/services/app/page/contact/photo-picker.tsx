@@ -32,12 +32,12 @@ export function PhotoPicker({
     <div className="grid grid-cols-3 gap-2 min-[560px]:grid-cols-5">
       {photos.map((photo, index) => (
         <div key={photo.url} className="relative aspect-square">
-          <img src={photo.url} alt={`고른 사진 ${index + 1}`} className="size-full rounded-[2px] object-cover" />
+          <img src={photo.url} alt={`고른 사진 ${index + 1}`} className="size-full rounded-none object-cover" />
           <Button
             variant="plain"
             size="none"
             aria-label={`사진 ${index + 1} 빼기`}
-            className="absolute top-1 right-1 size-10 rounded-[2px] bg-ink text-white"
+            className="absolute top-1 right-1 size-10 rounded-none bg-ink text-white"
             onClick={() => onChange(photos.filter((item) => item !== photo))}
           >
             <XIcon className="size-5" />
@@ -48,7 +48,7 @@ export function PhotoPicker({
         <Button
           variant="plain"
           size="none"
-          className="aspect-square flex-col gap-1.5 rounded-[2px] border-[1.5px] border-dashed border-ink/40 bg-white text-[16px] font-bold hover:border-solid hover:border-ink"
+          className="aspect-square flex-col gap-1.5 rounded-none border border-dashed border-ink/40 bg-white text-[16px] font-semibold hover:border-solid hover:border-ink"
           onClick={() => input.current?.click()}
         >
           <CameraIcon className="size-7" />

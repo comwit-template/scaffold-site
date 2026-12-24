@@ -4,7 +4,7 @@ import { Switch } from '@/lib/components/ui/switch'
 import { siteCopy, SMALLEST, type Building } from '@/lib/site'
 import { Stepper } from './stepper'
 import { useContent } from './use-content'
-import styles from './title-block.module.css'
+import styles from './size-cells.module.css'
 
 const words = siteCopy.build
 const SIDES = [
@@ -40,11 +40,11 @@ export function SizeCells({
       <label className={styles.cell} data-cell="cover">
         <span className={styles.name}>{words.cover}</span>
         <span className={styles.cover}>
+          {building.cover ? '둘러요' : '없이'}
           <Switch
             checked={building.cover}
             onCheckedChange={(cover) => onChange({ ...building, cover })}
           />
-          {building.cover ? '둘러요' : '없이'}
         </span>
       </label>
     </>

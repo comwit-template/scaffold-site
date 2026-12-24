@@ -11,8 +11,8 @@ async function find(): Promise<SiteContent | null> {
   const db = await getDb()
   const [row] = await db.select().from(siteProfile).where(eq(siteProfile.id, MAIN))
   if (!row) return null
-  const { name, phone, email, owner, businessNumber, address, area, license, page } = row
-  return { company: { name, phone, email, owner, businessNumber, address, area, license }, ...page }
+  const { name, phone, email, owner, businessNumber, address, area, hours, license, page } = row
+  return { company: { name, phone, email, owner, businessNumber, address, area, hours, license }, ...page }
 }
 
 async function save({ company, ...page }: SiteContent): Promise<void> {

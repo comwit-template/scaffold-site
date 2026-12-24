@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { ArrowRightIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { siteCopy } from '@/lib/site'
-import { cellButton, PageTitle, Plank, useBuild, useContent } from '@/services/app/_components'
+import { actionButton, PageTitle, useBuild, useContent } from '@/services/app/_components'
 import { Check } from '../home/check'
 import styles from './services.module.css'
 
@@ -14,10 +14,9 @@ export default function ServicesPage() {
   const { actions } = useBuild()
   return (
     <>
-      <PageTitle>{siteCopy.nav.services}</PageTitle>
+      <PageTitle title={siteCopy.titles.services}>{siteCopy.nav.services}</PageTitle>
       {services.map(({ title, body, uses, image }, index) => (
-        <section key={title} id={`s${index + 1}`} className={styles.floor}>
-          <div className={styles.row}>
+        <section key={title} id={`s${index + 1}`} className={styles.row}>
             <img
               src={image.url}
               alt={title}
@@ -26,7 +25,7 @@ export default function ServicesPage() {
               loading={index ? 'lazy' : 'eager'}
             />
             <div>
-              <h2 className="type-title">{title}</h2>
+              <h2 className="text-[clamp(30px,3.2vw,54px)] leading-[1.2] font-semibold tracking-[-0.045em]">{title}</h2>
               <p className="type-body mt-[0.8em]">{body}</p>
               <ul>
                 {uses.map((use) => (
@@ -36,18 +35,16 @@ export default function ServicesPage() {
               <Button
                 variant="plain"
                 size="none"
-                className={cellButton()}
+                className={actionButton()}
                 onClick={() => {
                   actions.setKind(title)
                   router.push('/contact')
                 }}
               >
-                <span>{title} 문의</span>
+                {title} 문의
                 <ArrowRightIcon />
               </Button>
             </div>
-          </div>
-          <Plank />
         </section>
       ))}
       <Check />

@@ -10,7 +10,7 @@ export default function ContactPage() {
   const inquiry = useInquiry((state) => ({ sent: state.sent, actions: state.actions }))
   return (
     <>
-      <PageTitle>{siteCopy.nav.contact}</PageTitle>
+      <PageTitle title={siteCopy.titles.contact}>{siteCopy.nav.contact}</PageTitle>
       {inquiry.sent ? (
         <ContactSent sent={inquiry.sent} onReset={inquiry.actions.reset} />
       ) : (

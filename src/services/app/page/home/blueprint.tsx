@@ -1,7 +1,7 @@
 'use client'
 
-import { areaLabel, meters } from '@/lib/site'
-import { useBuild, useContent } from '@/services/app/_components'
+import { areaLabel, meters, siteCopy } from '@/lib/site'
+import { SectionTitle, useBuild, useContent } from '@/services/app/_components'
 import styles from './blueprint.module.css'
 
 /** 위에서 고른 건물을 그대로 도면으로 보여 주고, 면적을 어떻게 어림했는지 밝힌다. */
@@ -12,7 +12,9 @@ export function Blueprint() {
   const { gap, floorHeight } = scaffold
   return (
     <section className={styles.blueprint}>
-      <h2 className="type-title">면적은 이렇게 어림해요</h2>
+      <SectionTitle title={siteCopy.titles.method} className={styles.title}>
+        {siteCopy.build.method}
+      </SectionTitle>
       <div className={styles.formula}>
         <p>
           <span>건물 둘레</span>
@@ -75,8 +77,8 @@ function Plan({ width, depth, gap }: { width: number; depth: number; gap: number
         <rect x={left} y={top} width={right - left} height={bottom - top} strokeDasharray="7 5" />
         <rect className={styles.house} x={left + m} y={top + m} width={w} height={d} />
         <path d={`M${left + m} ${top + m}l${w} ${d}M${left + m + w} ${top + m}l${-w} ${d}`} opacity="0.35" />
-        {across.flatMap((x) => [top, bottom].map((y) => <circle key={`${x}-${y}`} cx={round(x)} cy={round(y)} r="4.5" />))}
-        {down.slice(1, -1).flatMap((y) => [left, right].map((x) => <circle key={`${x}-${y}`} cx={round(x)} cy={round(y)} r="4.5" />))}
+        {across.flatMap((x) => [top, bottom].map((y) => <circle key={`${x}-${y}`} cx={round(x)} cy={round(y)} r="3.6" />))}
+        {down.slice(1, -1).flatMap((y) => [left, right].map((x) => <circle key={`${x}-${y}`} cx={round(x)} cy={round(y)} r="3.6" />))}
         <Ruler from={[left + m, bottom + 26]} to={[left + m + w, bottom + 26]} text={`${width}m`} />
         <Ruler from={[right + 26, top + m]} to={[right + 26, top + m + d]} text={`${depth}m`} />
         <Ruler from={[left, top - 22]} to={[left + m, top - 22]} text={`${meters(gap)}m`} />
@@ -109,8 +111,8 @@ function Elevation({
       <svg viewBox={`0 0 ${BOX.width} ${BOX.height}`} role="img" aria-label="앞에서 본 건물과 비계">
         <rect className={styles.house} x={left + m} y={levels.at(-1)} width={width * scale} height={height * scale} />
         <path d={posts.map((x) => `M${round(x)} ${round(bottom)}V${round(top)}`).join('')} />
-        <path d={[...levels.slice(1), top + 2].map((y) => `M${round(left)} ${round(y)}H${round(right)}`).join('')} strokeWidth="3" />
-        <path d={`M${left - 40} ${round(bottom)}H${right + 60}`} strokeWidth="3" />
+        <path d={[...levels.slice(1), top + 2].map((y) => `M${round(left)} ${round(y)}H${round(right)}`).join('')} strokeWidth="2" />
+        <path d={`M${left - 40} ${round(bottom)}H${right + 60}`} strokeWidth="2" />
         <Ruler from={[right + 26, bottom]} to={[right + 26, levels.at(-1)!]} text={`${meters(height)}m`} />
       </svg>
       <figcaption>정면도</figcaption>

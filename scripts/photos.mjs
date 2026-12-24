@@ -7,7 +7,10 @@ import sharp from 'sharp'
 const [source] = process.argv.slice(2)
 if (!source) throw new Error('사용법: node scripts/photos.mjs <원본 폴더>')
 mkdirSync('public/site', { recursive: true })
-const places = readdirSync(source, { withFileTypes: true }).filter((entry) => entry.isDirectory())
+const places = readdirSync(source, { withFileTypes: true }).filter(
+  // 첫 화면 사진은 scripts/cut-sky.mjs 로 만든다.
+  (entry) => entry.isDirectory() && entry.name !== 'hero',
+)
 for (const { name: place } of places)
   for (const file of readdirSync(join(source, place)).filter((file) => /\.(png|jpe?g|webp)$/.test(file) && !file.startsWith('ref'))) {
     // 파일 이름이 장소로 시작하면 되풀이하지 않는다: kind/kind-pipe.png → kind-pipe

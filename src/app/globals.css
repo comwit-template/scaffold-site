@@ -2,69 +2,71 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* 업종의 색. 다른 업종으로 만들 때 여기 색부터 바꾼다. 컴포넌트는 고치지 않아도 된다. */
+/* 색은 적게 쓴다: 흰 바탕, 먹색 글씨와 단추, 은빛 선. 파랑은 하늘 사진과 도면 한 구역에만 나온다. */
 :root {
-  /* 누르는 것과 면적. 흰 글씨가 읽히는 파랑이다. */
-  --brand: #0f5be0;
+  /* 누르는 것 */
+  --brand: #101c27;
   --brand-foreground: #ffffff;
-  --brand-strong: #0b47b4;
-  --brand-ink: #0a357f;
-  --brand-surface: #e4f1fe;
+  --brand-strong: #2b3d4d;
+  --brand-ink: #101c27;
+  --brand-surface: #e9eff4;
 
-  /* 한낮의 하늘, 옅은 하늘, 글씨와 굵은 선, 얇은 선, 한 구역에만 쓰는 도면 바탕, 연결 부위 */
-  --sky: #86c8f8;
-  --sky-soft: #e4f2fe;
-  --ink: #10263d;
-  --line-soft: #c5d3df;
-  --blueprint: #1650b8;
-  --signal: #ff6b1a;
-  --ring: #0f5be0;
-  /* 구역을 나누는 강철 발판과 기둥 */
-  --plank: linear-gradient(#5f7488 0 1px, #fff 1px, #dfe8ef 45%, #a4b5c4 calc(100% - 1px), #5f7488 calc(100% - 1px));
-  --pipe: linear-gradient(90deg, #5f7488 0 1px, #dfe8ef 1px, #fff 38%, #a4b5c4 calc(100% - 1px), #5f7488 calc(100% - 1px));
+  /* 글씨와 굵은 선, 덜 중요한 글씨, 얇은 선, 옅은 바탕, 그림 뒤의 하늘, 도면 바탕 */
+  --ink: #101c27;
+  --quiet: #55636f;
+  --hairline: #d3dbe2;
+  --mist: #eef2f5;
+  --sky: #c4d8e8;
+  --blueprint: #1d4c7e;
+  --ring: #101c27;
   /* 달력과 시트는 단추가 많은 양식 위에 뜬다. 뒤가 비치지 않게 한다. */
   --glass-panel-opacity: 0.97;
   --glass-dense-opacity: 0.96;
 }
 
 @theme inline {
-  --color-sky: var(--sky);
-  --color-sky-soft: var(--sky-soft);
   --color-ink: var(--ink);
-  --font-sign: 'Do Hyeon', var(--font-pretendard), sans-serif;
+  --color-quiet: var(--quiet);
+  --color-hairline: var(--hairline);
+  --color-mist: var(--mist);
+  --color-sky: var(--sky);
+  --font-display: 'Archivo Variable', var(--font-pretendard), sans-serif;
 }
 
-/* 제목과 숫자는 파이프처럼 굵기가 고른 글꼴 하나로 쓴다. 굵기가 하나뿐이라 font-weight 는 언제나 400이다. */
+/* 영어 제목과 숫자는 옆으로 넓은 글꼴로 크게, 한국어는 Pretendard 로 차분하게 쓴다. */
 @utility type-hero {
-  font-family: var(--font-sign);
-  font-size: clamp(54px, 7.4vw, 128px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display);
+  font-size: clamp(54px, 9.2vw, 168px);
+  font-stretch: 112%;
+  font-weight: 430;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
 }
 @utility type-title {
-  font-family: var(--font-sign);
-  font-size: clamp(36px, 4.1vw, 70px);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5.6vw, 100px);
+  font-stretch: 112%;
+  font-weight: 430;
+  line-height: 0.98;
+  letter-spacing: -0.042em;
+}
+@utility type-number {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 430;
+  letter-spacing: -0.04em;
 }
 @utility type-heading {
-  font-family: var(--font-sign);
-  font-size: clamp(24px, 1.95vw, 34px);
-  font-weight: 400;
-  line-height: 1.24;
-  letter-spacing: -0.025em;
+  font-size: clamp(20px, 1.6vw, 27px);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
 }
 @utility type-body {
-  font-size: clamp(17px, 1.25vw, 21px);
-  font-weight: 500;
-  line-height: 1.66;
-  letter-spacing: -0.02em;
-}
-@utility plank {
-  height: 14px;
-  background: var(--plank);
+  font-size: clamp(16px, 1.15vw, 19px);
+  font-weight: 450;
+  line-height: 1.7;
+  letter-spacing: -0.015em;
 }
 
 @layer base {

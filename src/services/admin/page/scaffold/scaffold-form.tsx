@@ -87,7 +87,7 @@ export function ScaffoldForm({ content }: { content: SiteContent }) {
               </TextField>
             </div>
             <TextField label="면적 옆에 나오는 안내" required>
-              <Input value={note} maxLength={40} onChange={(event) => setNote(event.target.value)} />
+              <Input value={note} maxLength={60} onChange={(event) => setNote(event.target.value)} />
             </TextField>
           </AdminSection>
           <AdminSection title="처음에 서 있는 건물">
@@ -101,7 +101,7 @@ export function ScaffoldForm({ content }: { content: SiteContent }) {
           </AdminSection>
         </div>
         <div className="self-start overflow-hidden rounded-card border border-border lg:sticky lg:top-6">
-          <div className="overflow-hidden bg-linear-to-b from-sky to-sky-soft px-4 pt-4 pb-3">
+          <div className="overflow-hidden bg-linear-to-b from-sky to-mist px-4 pt-4 pb-3">
             <Scaffold building={shown.start} rule={shown} className="h-64!" />
           </div>
           <dl className="space-y-1 bg-card p-5 text-body-sm">

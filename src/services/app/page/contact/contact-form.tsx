@@ -20,7 +20,7 @@ import {
 } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
-import { cellButton, SizeCells, useBuild, useContent } from '@/services/app/_components'
+import { actionButton, SizeCells, useBuild, useContent } from '@/services/app/_components'
 import { useInquiry } from '@/services/app/state/inquiry'
 import { Choices, choice } from './choices'
 import styles from './contact.module.css'
@@ -33,9 +33,9 @@ const { form, consent, build: words } = siteCopy
 const ORDER = ['kind', 'building', 'space', 'area', 'wantedDate', 'period', 'note', 'phone', 'agreed'] as const
 type Field = (typeof ORDER)[number]
 
-const inputLook = 'h-14 rounded-[2px] border-[1.5px] border-ink/30 bg-white px-4 text-[18px]'
+const inputLook = 'h-14 rounded-none border border-ink/25 bg-white px-4 text-[17px]'
 /** 이름과 오류는 단추 묶음(FieldGroup)과 같은 크기로 맞춘다. */
-const field = 'gap-3! [&_label]:text-[19px] [&_label]:font-bold [&_p]:text-[16px] [&_p]:font-semibold'
+const field = 'gap-3! [&_label]:text-[18px] [&_label]:font-semibold [&_p]:text-[16px] [&_p]:font-semibold'
 
 export function ContactForm() {
   const { services, scaffold } = useContent()
@@ -100,7 +100,7 @@ export function ContactForm() {
 
   return (
     <div className={styles.page}>
-      <form noValidate onSubmit={submit} className="grid min-w-0 gap-11">
+      <form noValidate onSubmit={submit} className="grid min-w-0 gap-12">
         <FieldGroup name="kind" label={form.kind.label} error={errors.kind}>
           <Choices
             options={[...services.map(({ title }) => title), form.kind.unknown]}
@@ -249,15 +249,15 @@ export function ContactForm() {
           </TextField>
         </div>
 
-        <div id="field-agreed" className="border-t-[1.5px] border-ink pt-6">
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[18px] font-bold">
+        <div id="field-agreed" className="border-t border-ink pt-6">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[17px] font-semibold">
             <Checkbox
               checked={agreed}
               onCheckedChange={(value) => {
                 setAgreed(value)
                 clear('agreed')
               }}
-              className="size-6 rounded-[2px] border-ink/50 bg-white"
+              className="size-6 rounded-none border-ink/50 bg-white"
             />
             {consent.label}
           </label>
@@ -266,7 +266,7 @@ export function ContactForm() {
               {errors.agreed}
             </p>
           ) : null}
-          <dl className="mt-3 grid gap-1 text-[16px] leading-relaxed text-ink/80">
+          <dl className="mt-3 grid gap-1 text-[16px] leading-relaxed text-quiet">
             {consent.rows.map(([label, value]) => (
               <div key={label} className="flex gap-3">
                 <dt className="w-[5.6em] shrink-0 font-bold">{label}</dt>
@@ -274,7 +274,7 @@ export function ContactForm() {
               </div>
             ))}
           </dl>
-          <p className="mt-2 text-[16px] text-ink/80">{consent.note}</p>
+          <p className="mt-2 text-[16px] text-quiet">{consent.note}</p>
         </div>
 
         <div>
@@ -293,9 +293,9 @@ export function ContactForm() {
             variant="plain"
             size="none"
             disabled={inquiry.isSending}
-            className={cn(cellButton(), 'w-full text-[20px]')}
+            className={cn(actionButton(), 'h-16 w-full text-[18px]')}
           >
-            <span>{inquiry.isSending ? '보내는 중…' : '견적 문의 보내기'}</span>
+            {inquiry.isSending ? '보내는 중…' : '견적 문의 보내기'}
             <ArrowRightIcon />
           </Button>
         </div>

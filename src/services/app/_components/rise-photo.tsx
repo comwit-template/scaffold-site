@@ -9,7 +9,7 @@ import styles from './rise-photo.module.css'
 const clamp = (value: number) => Math.min(100, Math.max(0, value))
 
 /**
- * 발판을 끌어 올리면 비계가 따라 올라오는 사진. 아래 칸을 눌러 단계를 바로 볼 수도 있다.
+ * 선을 끌어 올리면 비계가 따라 올라오는 사진. 아래 칸을 눌러 단계를 바로 볼 수도 있다.
  * 사진이 두 장뿐이면 두 장만 비교한다.
  */
 export function RisePhoto({ work }: { work: Pick<WorkView, 'title' | 'photos'> }) {

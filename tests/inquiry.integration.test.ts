@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { siteCopy, type InquiryInput } from '@/lib/site'
+import { areaLabel, buildingLine, measure, siteCopy, type InquiryInput } from '@/lib/site'
 import type { Database } from '@/server/db'
 import { openLocalDb } from './local-db'
 
@@ -25,9 +25,14 @@ import { site as adminSite } from '@/services/admin/api/site'
 import { work as adminWork } from '@/services/admin/api/work'
 import { sampleData } from '@/lib/sample-site'
 
+// 받은 사람이 설치 종류나 계산값을 바꿔도 깨지지 않게 견본에서 골라 쓴다.
+const { scaffold: rule, services } = sampleData.content
+const [{ title: kind }] = services
+const building = { width: 12, depth: 9, floors: Math.min(5, rule.limit.floors), cover: true }
+const { area } = measure(building, rule)
 const input: InquiryInput = {
-  kind: '시스템비계',
-  building: { width: 12, depth: 9, floors: 5, cover: true },
+  kind,
+  building,
   space: '상가',
   area: '서울 마포구',
   wantedDate: '2027-01-05',
@@ -67,10 +72,10 @@ it('문의가 사진과 함께 관리자에 들어오고, 상태를 바꾸고, �
   expect(listed.items[0]).toMatchObject({
     id,
     phone: '010-0000-0000',
-    kind: '시스템비계',
-    building: { width: 12, depth: 9, floors: 5, cover: true, floorHeight: 3, gap: 0.9, area: 740 },
-    areaSize: '약 740m²',
-    buildingLabel: '폭 12m · 깊이 9m · 5층 · 가림막',
+    kind,
+    building: { ...building, floorHeight: rule.floorHeight, gap: rule.gap, area },
+    areaSize: areaLabel(area),
+    buildingLabel: buildingLine(building),
     space: '상가',
     period: '한 달쯤',
     dateLabel: '1월 5일 (화)',
@@ -135,19 +140,21 @@ it('종류와 크기를 몰라도 문의할 수 있다', async () => {
 it('없는 종류와 한도를 넘는 크기는 받지 않고, 관리자가 계산식을 고쳐도 지난 문의는 그대로다', async () => {
   await expect(inquiry.create({ ...input, kind: '우주비계' }, [])).rejects.toThrow('다시 골라')
   await expect(
-    inquiry.create({ ...input, building: { ...input.building!, floors: 11 } }, []),
+    inquiry.create({ ...input, building: { ...building, floors: rule.limit.floors + 1 } }, []),
   ).rejects.toThrow('다시 골라')
   const { id } = await inquiry.create(input, [])
   const { scaffold, ...content } = sampleData.content
   await adminSite.save({ ...content, scaffold: { ...scaffold, floorHeight: 4, gap: 2 } })
   expect((await inquiryRepository.findById(id))!.building).toMatchObject({
-    floorHeight: 3,
-    gap: 0.9,
-    area: 740,
+    floorHeight: rule.floorHeight,
+    gap: rule.gap,
+    area,
   })
-  // 새 문의는 고친 값으로 계산한다: (42 + 16) × 20
+  // 새 문의는 고친 값으로 계산한다.
   const later = await inquiry.create(input, [])
-  expect((await inquiryRepository.findById(later.id))!.building!.area).toBe(1160)
+  expect((await inquiryRepository.findById(later.id))!.building!.area).toBe(
+    measure(building, { floorHeight: 4, gap: 2 }).area,
+  )
 })
 
 it('한 번호로 이어서 보내는 장난 문의를 막는다', async () => {
@@ -175,9 +182,9 @@ it('로그인하지 않으면 관리자 API가 모두 막힌다', async () => {
     () => adminInquiry.setStatus(id, 'done'),
     () => adminInquiry.remove(id),
     () => adminWork.findAll(page),
-    () => adminWork.find('shop'),
+    () => adminWork.find(sampleData.works[0].id),
     () => adminWork.save(null, workInput),
-    () => adminWork.remove('shop'),
+    () => adminWork.remove(sampleData.works[0].id),
     () => adminSite.find(),
     () => adminSite.save(sampleData.content),
     () => media.prepare('image/webp'),

@@ -1,345 +1,206 @@
-/* 첫 화면. 하늘 아래 건물이 서고, 맨 아래에 도면 표제란이 붙는다. */
-.hero {
-  position: relative;
+.build,
+.services,
+.works,
+.check {
+  padding: clamp(76px, 9vw, 164px) var(--gutter);
+}
+
+/* 세워 보기. 왼쪽에서 고르고 오른쪽에서 올라간다. */
+.build {
   display: grid;
-  overflow: clip;
-  min-height: min(100svh - var(--bar), 66vw);
-  background: linear-gradient(#6fbcf6, #b9dffb 52%, #f4faff 92%);
-  grid-template-rows: 1fr auto;
-}
-.words {
-  z-index: 1;
-  grid-area: 1 / 1;
-  padding: clamp(36px, 7.5svh, 84px) 0 0 var(--gutter);
-  pointer-events: none;
-}
-.words h1 {
-  font-family: var(--font-sign);
-  font-size: min(6.9vw, 13svh, 124px);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 1.06;
-}
-.words h1 span {
-  display: block;
-}
-.words p {
-  display: flex;
-  align-items: center;
-  font-size: clamp(17px, 1.3vw, 21px);
-  font-weight: 650;
-  gap: 0.35em;
-  margin-top: 1.1em;
-}
-.words p svg {
-  width: 1.2em;
-  height: 1.2em;
+  background: linear-gradient(#dfe9f1, #f3f6f9 70%);
+  column-gap: clamp(32px, 6vw, 110px);
+  grid-template-columns: minmax(340px, 0.72fr) 1.5fr;
+  grid-template-rows: auto 1fr;
 }
 .stage {
   position: relative;
-  min-height: 0;
-  grid-area: 1 / 1;
-  margin: 26px max(5vw, var(--gutter) - 40px) 8px 39%;
+  min-height: min(74svh, 52vw);
+  grid-area: 1 / 2 / 3 / 3;
+  margin-right: calc(var(--gutter) * -0.5);
 }
 .stage svg {
   position: absolute;
   inset: 0;
 }
-/* 표제란 */
-.block {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  border-top: 1.5px solid var(--ink);
-  background: #fff;
-  border-bottom: 1.5px solid var(--ink);
-  grid-template-columns: repeat(3, minmax(168px, 1fr)) minmax(148px, 0.8fr) minmax(270px, 1.55fr) minmax(200px, 1fr);
-  padding: 0 var(--gutter) 0 calc(var(--gutter) - 16px);
-}
-.block > * + * {
-  border-left: 1.5px solid var(--line-soft);
+.controls {
+  align-self: end;
+  border-top: 1px solid var(--ink);
+  margin-top: 56px;
 }
 .result {
-  display: grid;
-  align-items: end;
-  gap: 2px 14px;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto 1fr;
-  padding: 14px 16px 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 26px;
 }
 .result span {
-  font-size: 15px;
-  font-weight: 600;
-  grid-column: 1 / -1;
-  opacity: 0.72;
+  font-size: 17px;
+  font-weight: 550;
 }
 .result strong {
-  color: var(--brand);
-  font-family: var(--font-sign);
-  font-size: clamp(38px, 3.4vw, 54px);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 0.95;
-  white-space: nowrap;
+  font-size: clamp(56px, 5.4vw, 92px);
+  line-height: 1;
 }
-.result strong small {
-  font-size: 0.55em;
+.result small {
+  font-size: 0.36em;
+  font-weight: 550;
+  letter-spacing: -0.01em;
 }
-.result p {
-  font-size: 15px;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-.block > .ask {
-  height: auto;
-  border: 0;
-  border-radius: 0;
+.controls > p {
+  color: var(--quiet);
+  font-size: 16px;
+  margin: 10px 0 26px;
+  text-align: right;
 }
 
-/* 설치 종류: 한 층에 하나씩. 층 사이는 발판, 양쪽은 기둥이다. */
-.services {
-  background: #fff;
-  padding: clamp(64px, 6.8vw, 112px) var(--gutter) clamp(72px, 7.4vw, 124px);
-}
+/* 설치 종류 */
 .services ul {
-  position: relative;
-  background: var(--plank) top / 100% 12px no-repeat;
-  padding-top: 12px;
-  margin-top: clamp(26px, 2.8vw, 44px);
-}
-.services ul::before,
-.services ul::after {
-  position: absolute;
-  z-index: 1;
-  top: -34px;
-  bottom: -22px;
-  width: 11px;
-  background: var(--pipe);
-  content: '';
-}
-.services ul::before {
-  left: 0;
-}
-.services ul::after {
-  right: 0;
+  display: flex;
+  gap: 12px;
+  margin-top: clamp(40px, 4.6vw, 80px);
 }
 .services li {
-  position: relative;
-}
-.services li::after {
-  position: absolute;
-  height: 12px;
-  background: var(--plank);
-  content: '';
-  inset: auto 0 0;
+  min-width: 0;
+  flex: 1;
+  transition: flex 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .services a {
-  display: grid;
-  height: clamp(118px, 10.4vw, 168px);
-  align-items: center;
-  gap: 28px;
-  grid-template-columns: 0.9fr 1fr 34% 28px;
-  grid-template-rows: minmax(0, 1fr);
-  outline-offset: -4px;
-  padding: 0 38px 12px 40px;
-}
-.services h3 {
-  font-family: var(--font-sign);
-  font-size: clamp(30px, 3vw, 50px);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-}
-.services p {
-  font-size: clamp(16px, 1.15vw, 19px);
-  font-weight: 500;
+  display: block;
+  outline-offset: 6px;
 }
 .services img {
   width: 100%;
-  height: 100%;
+  height: clamp(380px, 39vw, 640px);
   object-fit: cover;
-  object-position: 50% 30%;
-  transition: clip-path 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.services a > svg {
-  width: 28px;
-  height: 28px;
-  color: var(--brand);
-  transition: transform 0.25s;
+.services h3 {
+  margin-top: 0.9em;
+  white-space: nowrap;
+}
+.services li p {
+  color: var(--quiet);
+  font-size: 16px;
+  margin-top: 4px;
+  white-space: nowrap;
 }
 @media (hover: hover) {
-  .services img {
-    clip-path: inset(0 0 0 34%);
-  }
-  .services a:is(:hover, :focus-visible) img {
-    clip-path: inset(0);
-  }
-  .services a:hover {
-    background: linear-gradient(90deg, transparent 11px, var(--sky-soft) 11px);
-  }
-  .services a:hover > svg {
-    transform: translateX(6px);
+  .services li:hover,
+  .services li:focus-within {
+    flex: 2.1;
   }
 }
 
 /* 현장 기록 */
 .works {
   display: grid;
-  background: #fff;
-  gap: clamp(26px, 2.8vw, 44px) clamp(20px, 2.8vw, 44px);
-  grid-template-columns: 2.2fr 1fr;
-  padding: clamp(64px, 6.8vw, 112px) var(--gutter);
-}
-.head {
-  display: flex;
   align-items: end;
-  justify-content: space-between;
-  grid-column: 1 / -1;
+  background: var(--mist);
+  gap: clamp(34px, 4.2vw, 72px) clamp(20px, 2.4vw, 40px);
+  grid-template-columns: 2.2fr 1fr;
 }
-.caption {
+.works > a {
+  justify-self: end;
+}
+.first,
+.others {
+  align-self: start;
+}
+.first > a {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 4px 20px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
-.caption:hover strong {
+.first > a:hover strong {
   text-decoration: underline;
-  text-decoration-thickness: 0.07em;
-  text-underline-offset: 0.22em;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.26em;
 }
-.caption span {
-  font-size: clamp(16px, 1.05vw, 18px);
-  font-weight: 500;
-  opacity: 0.78;
+.first > a span {
+  color: var(--quiet);
+  font-size: 16px;
 }
 .others {
   display: grid;
-  align-content: space-between;
-  gap: 26px;
+  gap: 30px;
 }
 
 /* 견적 전에 보는 것 */
 .check {
-  background: var(--sky-soft);
-  padding: clamp(64px, 6.8vw, 112px) var(--gutter);
-}
-.check dl {
   display: grid;
-  border: 1.5px solid var(--ink);
-  background: #fff;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: clamp(26px, 2.8vw, 44px);
+  gap: 48px clamp(32px, 6vw, 110px);
+  grid-template-columns: 1fr 1.25fr;
 }
 .check dl > div {
-  box-shadow: 1.5px 1.5px 0 var(--ink);
-  padding: clamp(20px, 1.9vw, 30px);
+  display: grid;
+  border-top: 1px solid var(--hairline);
+  gap: 6px 28px;
+  grid-template-columns: 0.55fr 1fr;
+  padding: 28px 0;
 }
-.check dl {
-  overflow: hidden;
-}
-.check dd {
-  font-size: clamp(16px, 1.12vw, 18px);
-  line-height: 1.6;
-  margin-top: 0.7em;
+.check dl > div:first-child {
+  border-top-color: var(--ink);
 }
 
-@media (min-width: 1600px) {
-  .stage {
-    margin-left: 46%;
-  }
-}
-@media (max-width: 1240px) and (min-width: 801px) {
-  .block {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .block > :nth-child(5) {
-    border-top: 1.5px solid var(--line-soft);
-    border-left: 0;
-    grid-column: span 3;
-  }
-  .block > .ask {
-    min-height: 84px;
-  }
-  .check dl {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 1000px) and (min-width: 801px) {
+  .check {
+    grid-template-columns: 100%;
   }
 }
 @media (max-width: 800px) {
-  .hero {
-    min-height: calc(100svh - var(--bar) - var(--dock));
-    grid-template-rows: auto minmax(236px, 1fr) auto;
-  }
-  .words {
-    grid-area: 1 / 1;
-    padding: 20px 20px 0;
-  }
-  .words h1 {
-    font-size: min(13.6vw, 8.4svh, 84px);
-  }
-  .words p {
-    font-size: 15px;
-    margin-top: 8px;
+  .build {
+    grid-template-columns: 100%;
+    grid-template-rows: none;
+    padding-bottom: 64px;
   }
   .stage {
-    grid-area: 2 / 1;
-    margin: 2px 6px 8px;
+    height: min(86vw, 52svh);
+    min-height: 0;
+    grid-area: auto;
+    margin: 22px -14px 0;
   }
-  .block {
-    grid-template-columns: repeat(3, 1fr);
-    padding: 0;
+  .controls {
+    margin-top: 14px;
   }
-  .block > [data-cell='cover'] {
-    border-top: 1.5px solid var(--line-soft);
-    border-left: 0;
+  .services {
+    padding-right: 0;
+    padding-left: 0;
   }
-  .result {
-    border-top: 1.5px solid var(--line-soft);
-    grid-column: span 2;
-    padding: 9px 12px 8px;
-    gap: 2px 10px;
+  .services > div {
+    padding: 0 var(--gutter);
   }
-  .result span {
-    font-size: 14px;
+  /* 옆으로 넘겨 본다. */
+  .services ul {
+    overflow-x: auto;
+    padding: 0 var(--gutter);
+    scroll-padding: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
-  .result strong {
-    font-size: 36px;
-  }
-  .result p {
-    font-size: 13px;
-  }
-  /* 문의 단추는 아래 막대에 언제나 있다. */
-  .block > .ask {
-    display: none;
-  }
-  .services a {
-    height: 122px;
-    gap: 5px 14px;
-    grid-template-columns: 1fr 40%;
-    grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
-    padding: 0 11px 12px 27px;
-  }
-  .services h3 {
-    font-size: 28px;
-    grid-area: 2 / 1;
-  }
-  .services p {
-    font-size: 15px;
-    grid-area: 3 / 1;
-    line-height: 1.35;
+  .services li,
+  .services li:focus-within {
+    flex: 0 0 66vw;
+    scroll-snap-align: start;
   }
   .services img {
-    height: 100%;
-    clip-path: none;
-    grid-area: 1 / 2 / 5 / 3;
-  }
-  .services a > svg {
-    display: none;
+    height: 84vw;
   }
   .works {
     grid-template-columns: 100%;
   }
-  .check dl {
+  .works > a {
+    justify-self: stretch;
+    order: 1;
+  }
+  .check {
+    gap: 34px;
     grid-template-columns: 100%;
+  }
+  .check dl > div {
+    grid-template-columns: 100%;
+    padding: 22px 0;
   }
 }

@@ -20,6 +20,7 @@ export const siteProfile = sqliteTable('site_profile', {
   businessNumber: text('business_number').notNull(),
   address: text('address').notNull(),
   area: text('area').notNull(),
+  hours: text('hours').notNull(),
   license: text('license').notNull(),
   /** 첫 화면, 세워 보기의 계산값, 설치 종류, 안내 문구와 사진. */
   page: text('page', { mode: 'json' }).$type<Omit<SiteContent, 'company'>>().notNull(),

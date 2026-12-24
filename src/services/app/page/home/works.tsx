@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { ArrowRightIcon } from '@comwit/ui/icons'
 import { siteCopy, workLine } from '@/lib/site'
-import { cellButton, RisePhoto, WorkCard } from '@/services/app/_components'
+import { actionButton, RisePhoto, SectionTitle, WorkCard } from '@/services/app/_components'
 import { useWork } from '@/services/app/state/work'
 import styles from './home.module.css'
 
@@ -14,16 +14,14 @@ export function Works() {
   if (!first) return null
   return (
     <section className={styles.works}>
-      <div className={styles.head}>
-        <h2 className="type-title">{siteCopy.nav.works}</h2>
-        <Link href="/works" className={cellButton({ tone: 'line' })}>
-          <span>모두 보기</span>
-          <ArrowRightIcon />
-        </Link>
-      </div>
+      <SectionTitle title={siteCopy.titles.works}>{siteCopy.nav.works}</SectionTitle>
+      <Link href="/works" className={actionButton({ tone: 'line' })}>
+        모두 보기
+        <ArrowRightIcon />
+      </Link>
       <div className={styles.first}>
         <RisePhoto work={first} />
-        <Link href={`/works/${first.id}`} className={styles.caption}>
+        <Link href={`/works/${first.id}`}>
           <strong className="type-heading">{first.title}</strong>
           <span>{workLine(first)}</span>
         </Link>

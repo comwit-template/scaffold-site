@@ -1,103 +1,113 @@
 /* 파란 도면 바탕은 이 구역에만 쓴다. */
 .blueprint {
   background:
-    linear-gradient(#ffffff17 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(90deg, #ffffff17 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(#ffffff12 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, #ffffff12 1px, transparent 1px) 0 0 / 36px 36px,
     var(--blueprint);
   color: #fff;
-  padding: clamp(64px, 6.8vw, 112px) var(--gutter);
+  padding: clamp(76px, 9vw, 164px) var(--gutter);
+}
+.title p {
+  color: #ffffffd9;
 }
 .formula {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  font-family: var(--font-sign);
-  font-size: clamp(32px, 3.3vw, 56px);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 54px);
+  font-stretch: 112%;
+  font-weight: 430;
   gap: 0.35em 0.6em;
+  letter-spacing: -0.04em;
   line-height: 1;
-  margin-top: 0.95em;
+  margin-top: 1.5em;
 }
 .formula span {
   display: block;
   font-family: var(--font-pretendard);
   font-size: 16px;
-  font-weight: 600;
+  font-stretch: normal;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.4;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   opacity: 0.85;
 }
 .formula i {
+  font-family: var(--font-pretendard);
   font-style: normal;
   opacity: 0.7;
 }
 .formula strong {
-  border-bottom: 4px solid;
-  font-weight: 400;
+  font-weight: inherit;
 }
 .drawings {
   display: grid;
-  border: 1.5px solid #ffffff8c;
+  border: 1px solid #ffffff66;
   grid-template-columns: 1fr 1fr;
   margin-top: clamp(32px, 3.6vw, 60px);
 }
 .drawings figure + figure {
-  border-left: 1.5px solid #ffffff8c;
+  border-left: 1px solid #ffffff66;
 }
 .drawings figure {
   position: relative;
 }
 .drawings figcaption {
   position: absolute;
-  right: 0;
   bottom: 0;
-  border: solid #ffffff8c;
-  border-width: 1.5px 0 0 1.5px;
-  font-family: var(--font-sign);
-  font-size: 18px;
-  padding: 7px 18px;
+  left: 0;
+    font-size: 16px;
+  opacity: 0.85;
+  padding: 14px 18px;
 }
 .drawings svg {
   display: block;
   width: 100%;
   fill: none;
   stroke: #fff;
-  stroke-width: 1.7;
+  stroke-width: 1.2;
 }
 .drawings circle {
   fill: var(--blueprint);
 }
 .drawings .house {
   fill: #ffffff26;
-  stroke-width: 3;
+  stroke-width: 2;
 }
 .drawings text {
   fill: #fff;
   dominant-baseline: central;
-  font-family: var(--font-sign);
-  font-size: 25px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-stretch: 112%;
   stroke: none;
 }
 @media (max-width: 800px) {
   .formula {
     display: grid;
-    border-top: 1.5px solid #ffffff8c;
+    border-top: 1px solid #ffffff66;
     font-size: 30px;
     gap: 0;
     margin-top: 24px;
   }
   .formula i {
+  font-family: var(--font-pretendard);
     display: none;
   }
   /* 좁은 화면에서는 영수증처럼 한 줄에 하나씩 적는다. */
   .formula p {
     display: grid;
     align-items: center;
-    border-bottom: 1.5px solid #ffffff59;
+    border-bottom: 1px solid #ffffff4d;
     grid-template-columns: 30px 1fr auto;
     padding: 13px 0;
   }
   .formula p::before {
     content: '';
+    font-family: var(--font-pretendard);
+    font-size: 24px;
     opacity: 0.75;
   }
   .formula p:nth-of-type(2)::before {
@@ -121,7 +131,7 @@
     grid-template-columns: 100%;
   }
   .drawings figure + figure {
-    border-top: 1.5px solid #ffffff8c;
+    border-top: 1px solid #ffffff66;
     border-left: 0;
   }
 }

@@ -5,7 +5,7 @@ import { areaLabel, measure, siteCopy, type Building } from '@/lib/site'
 import { useContent } from '@/services/app/_components'
 import styles from './contact.module.css'
 
-/** 적는 대로 채워지는 견적 도면. 위는 그림, 아래는 표제란이다. */
+/** 적는 대로 채워지는 견적 도면. 위는 그림, 아래는 적은 내용이다. */
 export function QuoteSheet({
   building,
   unknown = false,

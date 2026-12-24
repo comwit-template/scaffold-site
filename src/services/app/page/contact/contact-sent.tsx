@@ -5,7 +5,7 @@ import { ArrowRightIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { buildingLine, dayLabel, siteCopy } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
-import { cellButton } from '@/services/app/_components'
+import { actionButton } from '@/services/app/_components'
 import type { SentInquiry } from '@/services/app/state/inquiry'
 import styles from './contact.module.css'
 import { QuoteSheet } from './quote-sheet'
@@ -21,7 +21,7 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
   return (
     <div className={`${styles.page} ${styles.sent}`}>
       <div>
-        <h2 ref={title} tabIndex={-1} className="type-title outline-none">
+        <h2 ref={title} tabIndex={-1} className="text-[clamp(30px,3.2vw,54px)] font-semibold tracking-[-0.045em] outline-none">
           {sampleSite ? '이렇게 접수돼요' : '문의를 받았어요'}
         </h2>
         <p className="type-body mt-[0.8em]">
@@ -37,10 +37,10 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
         <Button
           variant="plain"
           size="none"
-          className={`${cellButton({ tone: 'line' })} mt-8`}
+          className={`${actionButton({ tone: 'line' })} mt-8`}
           onClick={onReset}
         >
-          <span>다른 문의 하기</span>
+          다른 문의 하기
           <ArrowRightIcon />
         </Button>
       </div>

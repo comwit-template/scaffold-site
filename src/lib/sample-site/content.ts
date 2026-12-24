@@ -13,6 +13,13 @@ const photo = (name: string): ImageAsset => ({
   height: 1086,
   thumb: `/site/${name}-s.webp`,
 })
+/** 첫 화면 사진. front 는 하늘을 뺀 그림이다(scripts/cut-sky.mjs). */
+const heroPhoto = (name: string, width: number, height: number): ImageAsset => ({
+  url: `/site/${name}.webp`,
+  width,
+  height,
+  thumb: `/site/${name}-s.webp`,
+})
 const stages = (place: string) => [
   { label: '설치 전', image: photo(`${place}-before`) },
   { label: '설치', image: photo(`${place}-during`) },
@@ -21,16 +28,22 @@ const stages = (place: string) => [
 
 export const content: SiteContent = {
   company: {
-    name: '층층비계',
+    name: 'HIGHFRAME',
     phone: '010-0000-0000',
     email: 'hello@example.com',
     owner: '홍길동',
     businessNumber: '000-00-00000',
     address: '경기도 ○○시 ○○로 00',
     area: '서울 · 경기 · 인천',
+    hours: '평일 08:00 – 18:00',
     license: '',
   },
-  hero: { headline: ['필요한 높이까지', '층층이 올려요'] },
+  hero: {
+    headline: ['Frame', 'the sky'],
+    line: '건물 높이에 맞춰 층마다 비계를 세웁니다',
+    wide: { image: heroPhoto('hero-wide', 1536, 1024), front: heroPhoto('hero-wide-front', 1536, 1024) },
+    tall: { image: heroPhoto('hero-tall', 1024, 1536), front: heroPhoto('hero-tall-front', 1024, 1536) },
+  },
   scaffold: {
     // 층 높이 3m, 벽에서 비계 바깥까지 0.9m 로 어림한다. 업체의 기준에 맞게 관리자에서 고친다.
     floorHeight: 3,
@@ -72,7 +85,7 @@ export const content: SiteContent = {
     },
   ],
   check: {
-    title: '견적 전에 현장에서 봐요',
+    title: 'Before we build',
     items: [
       { title: '건물 앞 길', body: '인도나 도로에 기둥이 내려오면 점용 허가가 필요한지 먼저 알아봐요.' },
       { title: '가까운 전선', body: '건물 옆을 지나는 전선이 있으면 거리를 재고 보호할 방법을 정해요.' },
@@ -81,8 +94,9 @@ export const content: SiteContent = {
     ],
   },
   contact: {
-    title: '전화로 물어보셔도 돼요',
-    body: '현장 지역과 층수를 알려 주세요.',
+    title: 'Talk to us',
+    body: '현장 지역과 층수만 알려 주세요.',
+    image: photo('close'),
   },
 }
 
