@@ -1,0 +1,21 @@
+/* 첫 현장은 두 줄 높이로 크게 놓는다. 마지막 줄에 두 곳만 남으면 반씩 나눠 채운다. */
+.list {
+  display: grid;
+  gap: max(36px, 4vw) clamp(20px, 2.8vw, 44px);
+}
+@media (min-width: 801px) {
+  .list {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .list > * {
+    grid-column: span 2;
+  }
+  .list > :first-child {
+    grid-column: span 4;
+    grid-row: span 2;
+  }
+  .list > :nth-child(3n + 4):nth-last-child(2),
+  .list > :nth-child(3n + 5):last-child {
+    grid-column: span 3;
+  }
+}

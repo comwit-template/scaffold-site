@@ -1,0 +1,129 @@
+/* --level 은 비계 사진이 아래에서부터 올라온 높이다. */
+@property --level {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 56%;
+}
+.photo {
+  --level: 56%;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--sky-soft);
+  isolation: isolate;
+}
+.photo[data-dragging='false'] {
+  transition: --level 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.photo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  user-select: none;
+}
+.photo .up {
+  clip-path: inset(calc(100% - var(--level)) 0 0 0);
+}
+.photo .later {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.photo .later[data-shown='true'] {
+  opacity: 1;
+}
+/* 강철 발판. 잡기 좋게 위아래로 넓게 만들고 가운데 줄만 보인다. */
+.plank {
+  position: absolute;
+  right: 0;
+  bottom: clamp(-16px, calc(var(--level) - 24px), calc(100% - 32px));
+  left: 0;
+  display: grid;
+  height: 48px;
+  place-items: center;
+  cursor: ns-resize;
+  outline: none;
+  touch-action: none;
+}
+.plank::before {
+  position: absolute;
+  height: 14px;
+  border: solid #566a7d;
+  border-width: 1px 0;
+  background:
+    radial-gradient(circle, #7d90a2 1.6px, transparent 2.1px) 0 0 / 11px 100%,
+    linear-gradient(#fff, #dbe4ec 45%, #a9b9c7);
+  box-shadow: 0 5px 12px #10263d4d;
+  content: '';
+  inset-inline: 0;
+}
+.plank span {
+  position: relative;
+  display: grid;
+  width: 62px;
+  height: 44px;
+  place-items: center;
+  border: 1.5px solid #fff;
+  border-radius: 3px;
+  background: var(--brand);
+  box-shadow: 0 3px 10px #10263d4d;
+  color: #fff;
+}
+.plank span svg {
+  width: 24px;
+  height: 24px;
+}
+.plank:focus-visible span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.stages {
+  display: grid;
+  border: 1.5px solid var(--ink);
+  border-top: 0;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+.stages button {
+  min-height: 52px;
+  border-radius: 0;
+  font-family: var(--font-sign);
+  font-size: clamp(18px, 1.35vw, 22px);
+}
+.stages button + button {
+  border-left: 1.5px solid var(--ink);
+}
+.stages button:hover {
+  background: var(--sky-soft);
+}
+.stages button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.stages button:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
+
+/* 목록: 비계가 절반쯤 올라와 있고, 가리키면 끝까지 올라간다. */
+.card {
+  --level: 52%;
+  transition: --level 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card i {
+  position: absolute;
+  right: 0;
+  bottom: var(--level);
+  left: 0;
+  height: 9px;
+  border: solid #566a7d;
+  border-width: 1px 0;
+  background: linear-gradient(#fff, #dbe4ec 45%, #a9b9c7);
+  transform: translateY(50%);
+}
+@media (hover: hover) {
+  a:hover .card {
+    --level: 100%;
+  }
+}

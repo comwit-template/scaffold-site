@@ -41,3 +41,8 @@ export function kstRelativeTime(date: Date, now = new Date()): string {
 
   return `${Math.floor(elapsed / (DAY * 365))}년 전`
 }
+
+/** 오늘을 날짜 입력에 쓰는 모양으로. 예: '2026-07-20' */
+export function kstToday(now = new Date()): string {
+  return now.toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' })
+}

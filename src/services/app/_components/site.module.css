@@ -1,0 +1,257 @@
+/* 모든 고객 화면이 함께 쓰는 틀: 여백, 위 막대, 아래 단추, 맨 아래 정보. */
+.site {
+  --gutter: max(4.4vw, (100vw - 1400px) / 2);
+  --bar: 72px;
+  --dock: 0px;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.site main {
+  flex: 1;
+}
+.site section {
+  scroll-margin-top: var(--bar);
+}
+.site svg {
+  flex-shrink: 0;
+}
+
+/* 도면의 윗단처럼 칸으로 나눈 막대 */
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  height: var(--bar);
+  align-items: stretch;
+  border-bottom: 1.5px solid var(--ink);
+  background: #fff;
+  padding: 0 var(--gutter);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sign);
+  font-size: 30px;
+  gap: 0.34em;
+  letter-spacing: -0.02em;
+}
+.brand svg {
+  width: auto;
+  height: 1.1em;
+}
+.header .brand {
+  margin-right: auto;
+}
+.nav {
+  display: flex;
+  align-items: stretch;
+  font-size: 18px;
+  font-weight: 650;
+}
+.nav a,
+.hotline {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-left: 1.5px solid var(--line-soft);
+  padding: 0 clamp(18px, 2vw, 32px);
+}
+.nav a:hover,
+.hotline:hover {
+  background: var(--sky-soft);
+}
+.nav a[aria-current='page']::after {
+  position: absolute;
+  height: 5px;
+  background: var(--brand);
+  content: '';
+  inset: auto 0 0;
+}
+.hotline {
+  border-right: 1.5px solid var(--line-soft);
+  font-family: var(--font-sign);
+  font-size: 24px;
+  gap: 0.4em;
+  letter-spacing: 0;
+}
+.hotline svg,
+.dock a:first-child svg,
+.call svg {
+  fill: currentColor;
+  stroke-width: 1.25;
+}
+.hotline svg {
+  width: 0.85em;
+  height: 0.85em;
+}
+.menu,
+.dock {
+  display: none;
+}
+
+/* 전화번호가 비계 위에 올라서 있다. */
+.call {
+  background: linear-gradient(var(--sky-soft), #a9d8fa);
+  padding: clamp(60px, 6.5vw, 104px) 0 0;
+  text-align: center;
+}
+.call > a {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sign);
+  font-size: clamp(52px, 9.4vw, 158px);
+  gap: 0.18em;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  margin-top: 0.14em;
+  white-space: nowrap;
+}
+.call > a svg {
+  width: 0.62em;
+  height: 0.62em;
+}
+.call > p {
+  background: #fff;
+  border-top: 1.5px solid var(--ink);
+  padding: 1.1em var(--gutter);
+}
+.trestle {
+  display: block;
+}
+
+.footer {
+  display: grid;
+  border-top: 1.5px solid var(--ink);
+  background: #fff;
+  font-size: 16px;
+  gap: 1.3em;
+  padding: clamp(28px, 2.8vw, 44px) var(--gutter);
+}
+.footer a:hover {
+  color: var(--brand);
+}
+.footer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer address {
+  display: flex;
+  flex-wrap: wrap;
+  font-style: normal;
+  gap: 0.4em 1.5em;
+}
+.top {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+}
+
+@media (max-width: 800px) {
+  .site {
+    --bar: 58px;
+    --gutter: 20px;
+    --dock: calc(66px + env(safe-area-inset-bottom));
+  }
+  .header {
+    padding-right: 0;
+  }
+  .brand {
+    font-size: 25px;
+  }
+  .hotline {
+    display: none;
+  }
+  .menu {
+    display: grid;
+    width: 58px;
+    height: 100%;
+    border-left: 1.5px solid var(--line-soft);
+    border-radius: 0;
+    place-items: center;
+  }
+  .menu svg {
+    width: 26px;
+    height: 26px;
+  }
+  .nav {
+    position: absolute;
+    display: none;
+    border-bottom: 1.5px solid var(--ink);
+    background: #fff;
+    font-size: 19px;
+    inset: calc(100% + 1.5px) 0 auto;
+  }
+  .nav[data-open='true'] {
+    display: grid;
+  }
+  .nav a {
+    border-top: 1.5px solid var(--line-soft);
+    border-left: 0;
+    padding: 18px 20px;
+  }
+  .nav a[aria-current='page']::after {
+    width: 5px;
+    height: auto;
+    inset: 0 auto 0 0;
+  }
+  /* 모바일에서는 전화와 문의가 언제나 엄지 자리에 있다. */
+  .dock {
+    position: fixed;
+    z-index: 9;
+    display: grid;
+    height: var(--dock);
+    border-top: 1.5px solid var(--ink);
+    background: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    grid-template-columns: 1fr 1.7fr;
+    grid-template-rows: 1fr;
+    inset: auto 0 0;
+  }
+  .dock a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .dock svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .dock a:last-child:not(:first-child) {
+    background: var(--brand);
+    color: #fff;
+  }
+  .dock[data-only='call'] {
+    grid-template-columns: 1fr;
+  }
+  .call > a {
+    font-size: min(12.6vw, 90px);
+  }
+  .footer {
+    padding-bottom: calc(var(--dock) + 26px);
+  }
+  .footer address {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

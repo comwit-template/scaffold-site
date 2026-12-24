@@ -20,6 +20,18 @@ export const config = {
     return process.env.NODE_ENV ?? "production";
   },
 
+  // Admin sign-in. The secret stays in env, never in this public source.
+  get ADMIN_AUTH_SECRET() {
+    return process.env.ADMIN_AUTH_SECRET;
+  },
+  // One-time values for `pnpm admin:create`; the command removes them from .env.
+  get ADMIN_INITIAL_EMAIL() {
+    return process.env.ADMIN_INITIAL_EMAIL;
+  },
+  get ADMIN_INITIAL_PASSWORD() {
+    return process.env.ADMIN_INITIAL_PASSWORD;
+  },
+
   // Project and App identifiers are not secrets. Project setup writes them to
   // the gitignored .env file; CG injects the same keys in production.
   get COMWIT_PROJECT() {
@@ -29,9 +41,8 @@ export const config = {
     return process.env.COMWIT_APP;
   },
 
-  // Deployment URL: base for absolute URLs such as og:image and sitemap. The default is
-  // https://<COMWIT_APP without svc_>.app.comwit.link. Set SITE_URL for a custom domain, or when a
-  // build cannot see COMWIT_APP: static metadata would otherwise point share images at localhost.
+  // Deployment URL: base for absolute URLs such as og:image and sitemap. Set SITE_URL in the
+  // deployment env: the hosted build does not know COMWIT_APP, so static metadata needs it.
   get SITE_URL() {
     if (process.env.SITE_URL) return process.env.SITE_URL;
     const app = process.env.COMWIT_APP;

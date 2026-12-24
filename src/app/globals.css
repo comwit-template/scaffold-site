@@ -2,16 +2,70 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 업종의 색. 다른 업종으로 만들 때 여기 색부터 바꾼다. 컴포넌트는 고치지 않아도 된다. */
+:root {
+  /* 누르는 것과 면적. 흰 글씨가 읽히는 파랑이다. */
+  --brand: #0f5be0;
+  --brand-foreground: #ffffff;
+  --brand-strong: #0b47b4;
+  --brand-ink: #0a357f;
+  --brand-surface: #e4f1fe;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  /* 한낮의 하늘, 옅은 하늘, 글씨와 굵은 선, 얇은 선, 한 구역에만 쓰는 도면 바탕, 연결 부위 */
+  --sky: #86c8f8;
+  --sky-soft: #e4f2fe;
+  --ink: #10263d;
+  --line-soft: #c5d3df;
+  --blueprint: #1650b8;
+  --signal: #ff6b1a;
+  --ring: #0f5be0;
+  /* 구역을 나누는 강철 발판과 기둥 */
+  --plank: linear-gradient(#5f7488 0 1px, #fff 1px, #dfe8ef 45%, #a4b5c4 calc(100% - 1px), #5f7488 calc(100% - 1px));
+  --pipe: linear-gradient(90deg, #5f7488 0 1px, #dfe8ef 1px, #fff 38%, #a4b5c4 calc(100% - 1px), #5f7488 calc(100% - 1px));
+  /* 달력과 시트는 단추가 많은 양식 위에 뜬다. 뒤가 비치지 않게 한다. */
+  --glass-panel-opacity: 0.97;
+  --glass-dense-opacity: 0.96;
+}
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+@theme inline {
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-ink: var(--ink);
+  --font-sign: 'Do Hyeon', var(--font-pretendard), sans-serif;
+}
+
+/* 제목과 숫자는 파이프처럼 굵기가 고른 글꼴 하나로 쓴다. 굵기가 하나뿐이라 font-weight 는 언제나 400이다. */
+@utility type-hero {
+  font-family: var(--font-sign);
+  font-size: clamp(54px, 7.4vw, 128px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+@utility type-title {
+  font-family: var(--font-sign);
+  font-size: clamp(36px, 4.1vw, 70px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+@utility type-heading {
+  font-family: var(--font-sign);
+  font-size: clamp(24px, 1.95vw, 34px);
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+}
+@utility type-body {
+  font-size: clamp(17px, 1.25vw, 21px);
+  font-weight: 500;
+  line-height: 1.66;
+  letter-spacing: -0.02em;
+}
+@utility plank {
+  height: 14px;
+  background: var(--plank);
+}
 
 @layer base {
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
