@@ -101,6 +101,11 @@ export function ContactForm() {
   return (
     <div className={styles.page}>
       <form noValidate onSubmit={submit} className="grid min-w-0 gap-12">
+        {sampleSite ? (
+          <p className="text-[16px] font-semibold">
+            실제 문의는 접수하지 않습니다. 연락처와 사진은 예시 자료를 사용해 주세요.
+          </p>
+        ) : null}
         <FieldGroup name="kind" label={form.kind.label} error={errors.kind}>
           <Choices
             options={[...services.map(({ title }) => title), form.kind.unknown]}
@@ -114,7 +119,12 @@ export function ContactForm() {
           />
         </FieldGroup>
 
-        <FieldGroup name="building" label={form.building.label} error={errors.building}>
+        <FieldGroup
+          name="building"
+          label={form.building.label}
+          hint="예상 설치 면적은 외벽 네 면 기준입니다. 실제 견적은 현장 확인 후 산정합니다."
+          error={errors.building}
+        >
           <div className={styles.size} data-empty={!buildingValue}>
             <div className={styles.strip}>
               <Scaffold building={building} rule={scaffold} labels={false} />
@@ -131,7 +141,7 @@ export function ContactForm() {
             {buildingValue || sizeUnknown ? null : (
               <Button variant="plain" size="none" className={choice} onClick={() => resize(building)}>
                 <CheckIcon className="mr-1.5 size-5" />
-                이 크기가 맞아요
+                이 크기로 선택
               </Button>
             )}
             <Button
@@ -285,7 +295,7 @@ export function ContactForm() {
           ) : null}
           {sampleSite ? (
             <p className="mb-3 text-[16px] font-semibold">
-              견본 홈페이지예요. 문의는 이 브라우저에만 남고 실제로 접수되지 않아요.
+              입력 내용은 이 브라우저에만 남습니다. 문의와 사진은 업체에 전송하지 않습니다.
             </p>
           ) : null}
           <Button
@@ -295,12 +305,14 @@ export function ContactForm() {
             disabled={inquiry.isSending}
             className={cn(actionButton(), 'h-16 w-full text-[18px]')}
           >
-            {inquiry.isSending ? '보내는 중…' : '견적 문의 보내기'}
+            {sampleSite
+              ? inquiry.isSending ? '확인 중…' : '문의 내용 확인하기'
+              : inquiry.isSending ? '보내는 중…' : '견적 문의 보내기'}
             <ArrowRightIcon />
           </Button>
         </div>
       </form>
-      <aside className={styles.aside} aria-label="지금까지 적은 내용">
+      <aside className={styles.aside} aria-label="견적 문의 내용">
         <QuoteSheet
           building={buildingValue}
           unknown={sizeUnknown}

@@ -70,7 +70,7 @@ export default function WorkDetail() {
                   router.push('/contact')
                 }}
               >
-                비슷한 크기로 문의
+                이 크기로 견적 문의
                 <ArrowRightIcon />
               </Button>
             ) : null}
@@ -89,7 +89,7 @@ export default function WorkDetail() {
 function WorkNotFound() {
   return (
     <div className="px-(--gutter) py-[12vw]">
-      <h1 className="text-[clamp(30px,3.6vw,60px)] font-semibold tracking-[-0.045em]">없는 현장이에요.</h1>
+      <h1 className="text-[clamp(30px,3.6vw,60px)] font-semibold tracking-[-0.045em]">현장을 찾을 수 없습니다.</h1>
       <Link href="/works" className={`${actionButton()} mt-[1.6em]`}>
         {siteCopy.nav.works} 보기
         <ArrowRightIcon />

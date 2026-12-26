@@ -146,7 +146,7 @@ export function formatPhone(value: string) {
 }
 
 /** 2026-01-05 */
-const day = z.iso.date('날짜를 골라 주세요.')
+const day = z.iso.date('설치 희망일을 고르거나 ‘아직 안 정했어요’를 선택해 주세요.')
 const { form } = siteCopy
 
 export const inquirySchema = z.object({
@@ -154,17 +154,17 @@ export const inquirySchema = z.object({
   kind: z.string('설치 종류를 골라 주세요.').min(1, '설치 종류를 골라 주세요.').max(16),
   /** null 은 크기를 모른다는 답이다. */
   building: buildingSchema.nullable(),
-  space: z.enum(form.space.options, '어떤 건물인지 골라 주세요.'),
+  space: z.enum(form.space.options, '건물 용도를 골라 주세요.'),
   area: z.string().trim().min(2, '현장 지역을 적어 주세요.').max(60, '60자까지 쓸 수 있어요.'),
   /** null 은 아직 정하지 않았다는 답이다. */
   wantedDate: day.nullable(),
-  period: z.enum(form.period.options, '세워 둘 기간을 골라 주세요.'),
+  period: z.enum(form.period.options, '사용 기간을 골라 주세요.'),
   note: z.string().trim().max(200, '200자까지 쓸 수 있어요.'),
   phone: z
     .string()
     .transform(formatPhone)
     .pipe(z.string().regex(/^0\d{1,2}-\d{3,4}-\d{4}$/, '연락받을 번호를 확인해 주세요.')),
-  agreed: z.literal(true, '동의가 필요해요.'),
+  agreed: z.literal(true, '개인정보 수집·이용 동의가 필요합니다.'),
 })
 export type InquiryInput = z.infer<typeof inquirySchema>
 

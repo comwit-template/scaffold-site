@@ -12,7 +12,7 @@ const CLEAR = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
 
 /** 하늘 사진, 큰 글씨, 하늘을 뺀 구조물 순서로 겹친다. 글씨가 비계 뒤에서 발판 위에 선다. */
 export function Hero() {
-  const { hero } = useContent()
+  const { hero, company } = useContent()
   const { wide, tall } = hero
   return (
     <section className={styles.hero}>
@@ -21,16 +21,19 @@ export function Hero() {
         <span>{hero.headline[0]}</span> <span>{hero.headline[1]}</span>
       </h1>
       {wide.front || tall.front ? <Scene wide={wide.front} tall={tall.front} /> : null}
-      <p>{hero.line}</p>
-      <div className={styles.links}>
-        <Link href="/contact" className={actionButton({ tone: 'white' })}>
-          {siteCopy.nav.contact}
-          <ArrowRightIcon />
-        </Link>
-        <a href="#build">
-          {siteCopy.build.invite}
-          <ArrowDownIcon />
-        </a>
+      <div className={styles.intro}>
+        <p>{company.area}</p>
+        <p>{hero.line}</p>
+        <div className={styles.links}>
+          <Link href="/contact" className={actionButton({ tone: 'white' })}>
+            비계 {siteCopy.nav.contact}
+            <ArrowRightIcon />
+          </Link>
+          <a href="#build">
+            {siteCopy.build.invite}
+            <ArrowDownIcon />
+          </a>
+        </div>
       </div>
     </section>
   )

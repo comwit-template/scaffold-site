@@ -31,7 +31,7 @@ async function _attachPhotos(id: string, input: UploadedPhoto[]): Promise<void> 
     Date.now() - inquiry.createdAt.getTime() > UPLOAD_WINDOW ||
     parsed.data.some(({ key }) => !key.startsWith(inquiryPhotoPath(id) + '/'))
   )
-    throw new ActionError('사진을 붙이지 못했어요.')
+    throw new ActionError('사진을 첨부하지 못했습니다.')
   await inquiryRepository.setPhotos(
     id,
     parsed.data.map(({ key, width, height }) => ({ url: publicObjectUrl(key), width, height })),

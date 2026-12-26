@@ -4,14 +4,13 @@ import type { CSSProperties } from 'react'
 import { usePathname } from 'next/navigation'
 import { ArrowUpIcon } from '@comwit/ui/icons'
 import { siteCopy } from '@/lib/site'
-import { sampleSite } from '@/lib/site-mode'
 import { useContent } from '@/services/app/_components'
 import styles from '@/services/app/_components/site.module.css'
 
 export function Footer() {
   const pathname = usePathname()
   const { company, contact } = useContent()
-  const license = company.license || (sampleSite ? siteCopy.license.empty : '')
+  const { license } = company
   // 화면 폭에 맞춰 상호를 가득 쓴다. 한글은 영문보다 한 글자가 넓다.
   const letters = [...company.name].reduce((sum, letter) => sum + (letter > 'ᄀ' ? 1.36 : 1), 0)
   return (
@@ -51,7 +50,6 @@ export function Footer() {
           맨 위로
           <ArrowUpIcon />
         </a>
-        {sampleSite ? <p>업체 정보와 현장 기록은 견본이고, 사진은 AI로 만들었어요.</p> : null}
         <strong
           className={styles.wordmark}
           style={{ '--letters': letters } as CSSProperties}

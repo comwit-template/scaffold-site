@@ -69,7 +69,7 @@ export function ScaffoldForm({ content }: { content: SiteContent }) {
       <AdminPageHeader title="세워 보기" action={saveButton} />
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-6">
-          <AdminSection title="면적을 어림하는 값">
+          <AdminSection title="예상 설치 면적 계산 기준">
             <div className="grid gap-4 sm:grid-cols-2">
               <TextField label="한 층의 높이 (m)" required>
                 <Input
@@ -78,7 +78,7 @@ export function ScaffoldForm({ content }: { content: SiteContent }) {
                   onChange={(event) => setFloorHeight(decimal(event.target.value))}
                 />
               </TextField>
-              <TextField label="여유 폭 (m)" helperText="벽에서 비계 바깥까지의 거리예요." required>
+              <TextField label="여유 폭 (m)" helperText="외벽에서 비계 바깥쪽까지의 거리" required>
                 <Input
                   value={gap}
                   inputMode="decimal"
@@ -86,15 +86,15 @@ export function ScaffoldForm({ content }: { content: SiteContent }) {
                 />
               </TextField>
             </div>
-            <TextField label="면적 옆에 나오는 안내" required>
+            <TextField label="계산 결과 안내 문구" required>
               <Input value={note} maxLength={60} onChange={(event) => setNote(event.target.value)} />
             </TextField>
           </AdminSection>
-          <AdminSection title="처음에 서 있는 건물">
+          <AdminSection title="기본 건물 크기">
             <BuildingField value={start} onChange={setStart} />
           </AdminSection>
           <AdminSection
-            title="손님이 고를 수 있는 가장 큰 값"
+            title="건물 크기 선택 한도"
             description={`폭과 깊이는 ${LARGEST.width}m, 층수는 ${LARGEST.floors}층까지 정할 수 있어요.`}
           >
             <BuildingField value={limit} withCover={false} onChange={setLimit} />

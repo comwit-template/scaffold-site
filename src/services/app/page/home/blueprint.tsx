@@ -18,23 +18,23 @@ export function Blueprint() {
       <div className={styles.formula}>
         <p>
           <span>건물 둘레</span>
-          {meters(around)}m
+          ({meters(around)}m
         </p>
         <i>+</i>
         <p>
           <span>여유 폭 {meters(gap)}m × 8</span>
-          {meters(margin)}m
+          {meters(margin)}m)
         </p>
         <i>×</i>
         <p>
           <span>
-            높이 {meters(floorHeight)}m × {floors}층
+            층 높이 {meters(floorHeight)}m × {floors}층
           </span>
           {meters(height)}m
         </p>
         <i>=</i>
         <p>
-          <span>설치 면적</span>
+          <span>{siteCopy.build.area}</span>
           <strong>{areaLabel(area)}</strong>
         </p>
       </div>

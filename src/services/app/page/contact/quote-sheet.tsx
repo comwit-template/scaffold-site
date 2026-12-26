@@ -29,7 +29,7 @@ export function QuoteSheet({
           <dd>{building
               ? areaLabel(measure(building, scaffold).area)
               : unknown
-                ? '현장에서 재요'
+                ? '현장 확인 필요'
                 : '–'}</dd>
         </div>
         {rows.map(([label, value]) => (

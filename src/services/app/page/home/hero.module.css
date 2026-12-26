@@ -3,7 +3,7 @@
  * 두 줄이 언제나 발판 위에 선다. --deck-* 은 사진에서 발판이 있는 높이다.
  */
 .hero {
-  --h: clamp(600px, 100svh, 1180px);
+  --h: max(600px, min(100svh, 1180px), 50vw);
   --ratio: 1.5;
   --shift: 0.16;
   --pan: 0.5;
@@ -55,20 +55,18 @@
 .hero h1 span:last-child {
   --deck: var(--deck-2);
 }
-.hero > p {
+.intro {
   position: absolute;
-  bottom: 132px;
+  bottom: clamp(24px, 5svh, 48px);
   left: var(--gutter);
   font-size: clamp(18px, 1.45vw, 24px);
   font-weight: 500;
 }
 .links {
-  position: absolute;
-  bottom: 48px;
-  left: var(--gutter);
+  margin-top: 20px;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: clamp(14px, 1.8vw, 28px);
 }
 .links > a:last-child {
   display: inline-flex;
@@ -86,16 +84,32 @@
   width: 18px;
   height: 18px;
 }
-@media (max-width: 1240px) {
+@media (min-width: 801px) and (max-width: 1280px) {
+  .hero {
+    --pan: 0.08;
+  }
+  .links > a:first-child {
+    min-width: 0;
+    gap: 12px;
+    padding: 0 14px;
+  }
   .links > a:last-child {
-    display: none;
+    font-size: 16px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1110px) and (aspect-ratio > 1/1) {
+  .links {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 4px;
+    margin-top: 0;
   }
 }
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {
   .hero {
     --h: clamp(520px, 100svh - var(--dock), 1300px);
     --ratio: 0.66667;
-    --shift: 1;
+    --shift: 0.35;
     --pan: 0.5;
     /* 첫 줄은 하늘에, 둘째 줄은 맨 위 발판에 선다. */
     --deck-1: calc(0.626 - 0.13);
@@ -106,16 +120,24 @@
     font-stretch: 100%;
     word-spacing: 0.08em;
   }
-  .hero > p {
+  .intro {
     top: calc(var(--bar) + 14px);
     bottom: auto;
+    right: var(--gutter);
     font-size: 17px;
   }
 }
 @media (max-width: 800px) {
   /* 문의 단추는 아래 막대에 언제나 있다. */
   .links {
+    margin-top: 4px;
+  }
+  .links > a:first-child {
     display: none;
+  }
+  .links > a:last-child {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
 }
 

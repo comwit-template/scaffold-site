@@ -28,12 +28,12 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
     throw new ActionError('적은 내용을 다시 확인해 주세요.')
 
   const site = await siteRepository.find()
-  if (!site) throw new ActionError('지금은 문의를 받을 수 없어요. 전화로 문의해 주세요.')
+  if (!site) throw new ActionError('지금은 온라인 문의를 받을 수 없습니다. 전화로 문의해 주세요.')
   const { kind, building } = parsed.data
   // 고르는 사이에 설치 종류나 고를 수 있는 크기가 바뀐 경우다.
   const kinds = [...site.services.map(({ title }) => title), siteCopy.form.kind.unknown]
   if (!kinds.includes(kind) || (building && !within(building, site.scaffold.limit)))
-    throw new ActionError('고를 수 있는 것이 바뀌었어요. 화면을 새로 고친 뒤 다시 골라 주세요.')
+    throw new ActionError('비계 종류나 건물 크기 범위가 바뀌었습니다. 화면을 새로 고친 뒤 다시 골라 주세요.')
 
   const since = new Date(Date.now() - HOUR)
   const [samePhone, all] = await Promise.all([
@@ -41,7 +41,7 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
     inquiryRepository.countSince(since),
   ])
   if (samePhone >= PER_PHONE || all >= PER_SITE)
-    throw new ActionError('지금은 문의를 더 받을 수 없어요. 전화로 문의해 주세요.')
+    throw new ActionError('지금은 추가 문의를 받을 수 없습니다. 전화로 문의해 주세요.')
 
   const id = await inquiryRepository.create(parsed.data, inquiryBuilding(building, site.scaffold))
   try {

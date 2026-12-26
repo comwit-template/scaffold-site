@@ -22,16 +22,16 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
     <div className={`${styles.page} ${styles.sent}`}>
       <div>
         <h2 ref={title} tabIndex={-1} className="text-[clamp(30px,3.2vw,54px)] font-semibold tracking-[-0.045em] outline-none">
-          {sampleSite ? '이렇게 접수돼요' : '문의를 받았어요'}
+          {sampleSite ? '문의 내용 확인' : '견적 문의를 받았습니다'}
         </h2>
         <p className="type-body mt-[0.8em]">
           {sampleSite
-            ? '견본 홈페이지라 실제로 접수되지 않았어요. 적은 내용은 이 브라우저에만 남아 있어요.'
-            : '적어 주신 번호로 연락드릴게요.'}
+            ? '실제 문의는 접수하지 않았습니다. 입력 내용은 이 브라우저에만 남고 사진은 전송하지 않습니다.'
+            : '입력하신 번호로 연락드리겠습니다. 설치 희망일은 확정일이 아닙니다.'}
         </p>
         {sent.failedPhotos ? (
           <p role="alert" className="mt-3 text-[17px] font-bold text-destructive-strong">
-            사진 {sent.failedPhotos}장은 올리지 못했어요. 통화할 때 알려 주세요.
+            사진 {sent.failedPhotos}장을 {sampleSite ? '읽지 못했습니다.' : '첨부하지 못했습니다. 통화할 때 알려 주세요.'}
           </p>
         ) : null}
         <Button
@@ -40,7 +40,7 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
           className={`${actionButton({ tone: 'line' })} mt-8`}
           onClick={onReset}
         >
-          다른 문의 하기
+          {sampleSite ? '다시 작성하기' : '다른 견적 문의하기'}
           <ArrowRightIcon />
         </Button>
       </div>

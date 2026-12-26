@@ -125,7 +125,7 @@
   }
   .formula strong {
     border: 0;
-    font-size: 40px;
+    font-size: clamp(26px, 8.5vw, 40px);
   }
   .drawings {
     grid-template-columns: 100%;

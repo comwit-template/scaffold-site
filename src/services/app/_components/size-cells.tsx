@@ -40,7 +40,7 @@ export function SizeCells({
       <label className={styles.cell} data-cell="cover">
         <span className={styles.name}>{words.cover}</span>
         <span className={styles.cover}>
-          {building.cover ? '둘러요' : '없이'}
+          {building.cover ? '포함' : '제외'}
           <Switch
             checked={building.cover}
             onCheckedChange={(cover) => onChange({ ...building, cover })}
